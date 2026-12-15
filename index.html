@@ -79,8 +79,472 @@
     .wheel-pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #e11d48; z-index: 10; }
     .support-fab { position: fixed; bottom: 68px; right: 16px; width: 46px; height: 46px; background: #ffffff; color: #e11d48; border: 1.5px solid #fecdd3; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-decoration: none; z-index: 60; }
     .ad-banner { position: fixed; bottom: 0; left: 0; right: 0; height: 52px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #64748b; z-index: 50; }
-    .hidden { display: none !important; }
+        .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  
+  <div class="header">
+    <div class="brand">
+      <span class="logo-dot">▶</span> <span id="storeTitle">PLAYMINT STORE</span>
+    </div>
+    <button class="orders-btn" id="toggleOrdersBtn" onclick="switchView()">
+      🧾 My Bills (<span id="billCount">0</span>)
+    </button>
+  </div>
+
+  <div class="container" id="homeView">
+    <div class="banner">
+      <div>
+        <h2>GOOGLE PLAY REDEEM STORE</h2>
+        <p>Use Coins for Instant Discount + Cashback</p>
+        <div class="badge-row">
+          <span>✔ 100% GENUINE</span>
+          <span>⚡ 1-5 MIN DELIVERY</span>
+          <span>🛡️ SAFE</span>
+        </div>
+      </div>
+      <div style="font-size: 30px;">🎮</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="pill-tag">Coins Balance</span>
+        <div class="coin-val">🪙 <span id="coinBalance">0</span></div>
+        <button class="action-mini-btn" onclick="watchAdForCoins()">▶ Watch Ad (+10 Coins)</button>
+      </div>
+      <div class="stat-card">
+        <span class="pill-tag gold">Lucky Wheel</span>
+        <div class="coin-val" style="font-size: 15px; height: 27px;">Win Free Coins</div>
+        <button class="action-mini-btn" onclick="openWheelModal()">🎡 Spin Now</button>
+      </div>
+    </div>
+
+    <div class="shop-header">
+      <span class="shop-pill">● SHOP OPEN • 100 COINS = ₹1 OFF</span>
+    </div>
+
+    <div class="packs-grid" id="packsContainer"></div>
+
+    <div style="text-align:center; margin-top:18px; font-size:11px;">
+      <a href="policies.html" style="color:#64748b; text-decoration:none;">Terms • Privacy • Refund Policy</a>
+    </div>
+  </div>
+
+  <div class="container hidden" id="ordersView">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <span style="font-size:12px; color:#64748b; font-weight:700;">Tap any order row to view receipt</span>
+      <button onclick="switchView()" style="background:#fff; border:1px solid #cbd5e1; padding:5px 10px; border-radius:8px; font-size:12px; font-weight:700;">← Store</button>
+    </div>
+    <div id="ordersList">
+      <p style="text-align:center; color:#94a3b8; padding:40px 0;">No orders yet</p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modalTitle">UPI Payment</span>
+        <span style="cursor:pointer;" onclick="closeModal('checkoutModal')">✕</span>
+      </div>
+      <div class="modal-body">
+        <div class="summary-card">
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+            <span>Pack MRP:</span> <strong id="mOrigPrice">₹10</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:13px; color:#059669; margin-bottom:4px;">
+            <span>Coin Discount (Max Cap):</span> <strong id="mDiscount">-₹0 (0 Coins)</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#64748b; margin-bottom:8px;">
+            <span>Cashback Credited:</span> <strong id="mCashback">+15 Coins</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; border-top:1px dashed #cbd5e1; padding-top:8px;">
+            <span>Payable via UPI:</span> <span style="color:#e11d48;" id="mFinalPrice">₹10</span>
+          </div>
+        </div>
+        <div class="qr-wrap">
+          <img id="upiQrImg" src="" alt="UPI QR" />
+          <div style="font-size:12px; margin-top:6px; color:#475569;">
+            UPI ID: <strong id="upiIdText">yourupi@bank</strong>
+            <button onclick="copyText(CONFIG.UPI_ID)" style="margin-left:6px; padding:2px 8px; font-size:11px; border-radius:5px; border:1px solid #cbd5e1; background:#fff;">Copy</button>
+          </div>
+        </div>
+        <label style="font-size:12px; font-weight:700; color:#334155;">Enter 12-Digit UPI UTR / Ref No.</label>
+        <input type="text" id="utrInput" class="input-field" placeholder="e.g. 434918274019" maxlength="16" />
+        <button class="btn-primary" onclick="submitOrder()">Verify & Generate Bill</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="billModal">
+    <div id="billModalContent" style="width:100%;"></div>
+    <button onclick="closeModal('billModal')" style="margin-top:14px; background:#ffffff; color:#0f172a; border:none; padding:9px 22px; border-radius:20px; font-weight:800; font-size:13px; cursor:pointer;">✕ Close Receipt</button>
+  </div>
+
+  <div class="modal-overlay" id="wheelModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>🎡 Lucky Spin Wheel</span>
+        <span style="cursor:pointer;" onclick="closeModal('wheelModal')">✕</span>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <p style="font-size:12px; color:#64748b; margin-bottom:10px;">Spin and win free coins for your next discount!</p>
+        <div class="wheel-container">
+          <div class="wheel-pointer"></div>
+          <canvas id="wheelCanvas" width="200" height="200"></canvas>
+        </div>
+        <button class="btn-primary" id="spinBtn" onclick="spinWheel()">▶ Watch Ad & Spin</button>
+      </div>
+    </div>
+  </div>
+
+  <a id="supportLink" href="#" target="_blank" class="support-fab">?</a>
+  <div class="ad-banner">📢 Sponsored Banner Ad Space (Adsgram / Monetag)</div>
+
+  <script>
+    const CONFIG = {
+      APP_TITLE: "PLAYMINT STORE",
+      RECEIPT_STORE_NAME: "PLAYMINT DIGITAL STORE",
+      SIGNATURE_NAME: "Shaikh",
+      SUPPORT_USERNAME: "naved_games",
+      UPI_ID: "dostkaupi@kotak",
+      BOT_TOKEN: "APNA_BOT_TOKEN_YAHAN_DALEN",
+      ADMIN_CHAT_ID: "8219259239",
+      COINS_PER_RUPEE: 100
+    };
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDwq4285eWP55EKibckwUVMT3QvFurWycA",
+      authDomain: "https://firebaseapp.com",
+      databaseURL: "https://firebasedatabase.app",
+      projectId: "playmint-store",
+      storageBucket: "playmint-store.firebasestorage.app",
+      messagingSenderId: "377520539730",
+      appId: "1:377520539730:web:8b77ac64cc98265e2e778b"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const PACKS = new Array(
+      { id: "gp10",  amount: 10,  maxDiscountRs: 3,  cashbackCoins: 15 },
+      { id: "gp30",  amount: 30,  maxDiscountRs: 5,  cashbackCoins: 40 },
+      { id: "gp50",  amount: 50,  maxDiscountRs: 8,  cashbackCoins: 75 },
+      { id: "gp100", amount: 100, maxDiscountRs: 15, cashbackCoins: 150 },
+      { id: "gp799", amount: 799, maxDiscountRs: 30, cashbackCoins: 500 }
+    );
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const tgUser = tg?.initDataUnsafe?.user;
+    const USER_ID = tgUser ? String(tgUser.id) : "guest_test_user";
+    const USER_NAME = tgUser ? (tgUser.first_name + (tgUser.username ? ` (@${tgUser.username})` : "")) : "Test Player";
+
+    document.getElementById("storeTitle").innerText = CONFIG.APP_TITLE;
+    document.getElementById("supportLink").href = `https://t.me{CONFIG.SUPPORT_USERNAME}`;
+    document.getElementById("upiIdText").innerText = CONFIG.UPI_ID;
+
+    let userCoins = 0;
+    let selectedPack = null;
+    let calculatedDiscount = 0;
+    let coinsToDeduct = 0;
+    let allUserOrders = {};
+
+    db.ref(`users/${USER_ID}`).on("value", (snap) => {
+      const data = snap.val() || { coins: 0, name: USER_NAME };
+      if (!snap.exists()) {
+        db.ref(`users/${USER_ID}`).set({ coins: 0, name: USER_NAME, joinedAt: Date.now() });
+      }
+      userCoins = data.coins || 0;
+      document.getElementById("coinBalance").innerText = userCoins;
+      renderPacks();
+    });
+
+    function renderPacks() {
+      const container = document.getElementById("packsContainer");
+      container.innerHTML = "";
+      PACKS.forEach(pack => {
+        const affordableDiscount = Math.floor(userCoins / CONFIG.COINS_PER_RUPEE);
+        const appliedDiscount = Math.min(pack.maxDiscountRs, affordableDiscount);
+        const finalPrice = pack.amount - appliedDiscount;
+
+        container.innerHTML += `
+          <div class="pack-card" onclick="openCheckout('${pack.id}')">
+            <div class="gplay-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M3 2.5v19l10.5-9.5L3 2.5z"/>
+                <path fill="#34A853" d="M3 2.5l10.5 9.5 3.5-3.5L5.2 1.8C4.1 1.2 3 1.7 3 2.5z"/>
+                <path fill="#FBBC05" d="M17 8.5l-3.5 3.5 3.5 3.5 4.2-2.4c1.1-.6 1.1-1.6 0-2.2L17 8.5z"/>
+                <path fill="#EA4335" d="M3 21.5c0 .8 1.1 1.3 2.2.7L17 15.5l-3.5-3.5L3 21.5z"/>
+              </svg>
+            </div>
+            <div class="pack-title">₹${pack.amount} Google Play</div>
+            <div class="pack-sub">Max Cap: ₹${pack.maxDiscountRs} Off</div>
+            <div class="pack-price-tag">
+              ${appliedDiscount > 0 ? `<span style="text-decoration:line-through;color:#94a3b8;font-size:11px;">₹${pack.amount}</span> ` : ""}
+              Pay ₹${finalPrice}
+            </div>
+            <div class="cashback-tag">+${pack.cashbackCoins} coins cashback</div>
+          </div>
+        `;
+      });
+    }
+
+    function openCheckout(packId) {
+      selectedPack = PACKS.find(p => p.id === packId);
+      const affordableDiscount = Math.floor(userCoins / CONFIG.COINS_PER_RUPEE);
+      calculatedDiscount = Math.min(selectedPack.maxDiscountRs, affordableDiscount);
+      coinsToDeduct = calculatedDiscount * CONFIG.COINS_PER_RUPEE;
+      const finalPrice = selectedPack.amount - calculatedDiscount;
+
+      document.getElementById("modalTitle").innerText = `₹${selectedPack.amount} Google Play Code`;
+      document.getElementById("mOrigPrice").innerText = `₹${selectedPack.amount}`;
+          document.getElementById("mDiscount").innerText = `-₹${calculatedDiscount} (${coinsToDeduct} Coins)`;
+      document.getElementById("mCashback").innerText = `+${selectedPack.cashbackCoins} Coins`;
+      document.getElementById("mFinalPrice").innerText = `₹${finalPrice}`;
+
+      const upiUrl = `upi://pay?pa=${CONFIG.UPI_ID}&pn=${encodeURIComponent(CONFIG.APP_TITLE)}&am=${finalPrice}&cu=INR`;
+      document.getElementById("upiQrImg").src = `https://qrserver.com{encodeURIComponent(upiUrl)}`;
+      document.getElementById("utrInput").value = "";
+      document.getElementById("checkoutModal").style.display = "flex";
+    }
+
+    function submitOrder() {
+      const utr = document.getElementById("utrInput").value.trim();
+      if (utr.length < 10) {
+        alert("Please enter a valid 12-digit UPI UTR / Reference number!");
+        return;
+      }
+
+      const finalPrice = selectedPack.amount - calculatedDiscount;
+      const orderId = "PLM" + Math.floor(100000 + Math.random() * 900000);
+
+      if (coinsToDeduct > 0) {
+        db.ref(`users/${USER_ID}/coins`).transaction(c => Math.max(0, (c || 0) - coinsToDeduct));
+      }
+
+      const orderObj = {
+        orderId: orderId,
+        userId: USER_ID,
+        userName: USER_NAME,
+        packAmount: selectedPack.amount,
+        discountApplied: calculatedDiscount,
+        coinsUsed: coinsToDeduct,
+        paidAmount: finalPrice,
+        cashbackCoins: selectedPack.cashbackCoins,
+        utr: utr,
+        status: "pending",
+        redeemCode: "",
+        createdAt: Date.now()
+      };
+
+      db.ref(`orders/${orderId}`).set(orderObj);
+      allUserOrders[orderId] = orderObj;
+
+      const alertMsg = `🚨 NEW ORDER #${orderId}!\n👤 User: ${USER_NAME}\n💰 Pack: ₹${selectedPack.amount} (Paid: ₹${finalPrice})\n🔢 UTR: ${utr}`;
+      fetch(`https://telegram.org{CONFIG.BOT_TOKEN}/sendMessage?chat_id=${CONFIG.ADMIN_CHAT_ID}&text=${encodeURIComponent(alertMsg)}`);
+
+      closeModal("checkoutModal");
+      switchView(true);
+      openThermalBill(orderId);
+    }
+
+    db.ref("orders").orderByChild("userId").equalTo(USER_ID).on("value", (snap) => {
+      const list = document.getElementById("ordersList");
+      allUserOrders = {};
+      if (!snap.exists()) {
+        document.getElementById("billCount").innerText = "0";
+        list.innerHTML = `<p style="text-align:center; color:#94a3b8; padding:40px 0;">No orders yet</p>`;
+        return;
+      }
+
+      const orders = new Array();
+      snap.forEach(child => {
+        const val = child.val();
+        allUserOrders[val.orderId] = val;
+        orders.push(val);
+      });
+      orders.reverse();
+      document.getElementById("billCount").innerText = orders.length;
+
+      list.innerHTML = "";
+      orders.forEach(ord => {
+        const d = new Date(ord.createdAt);
+        const dateTime = d.toLocaleDateString('en-GB') + ", " + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        const isDelivered = ord.status === "delivered";
+
+        list.innerHTML += `
+          <div class="single-order-row" onclick="openThermalBill('${ord.orderId}')">
+            <div class="row-left">
+              <span>▶ ₹${ord.packAmount}</span>
+              <span class="row-time">• ${dateTime}</span>
+            </div>
+            <div class="row-right">
+              <span class="row-price">₹${ord.paidAmount}</span>
+              <span class="mini-badge ${isDelivered ? 'badge-paid' : 'badge-pend'}">${isDelivered ? 'Paid' : 'Pending'}</span>
+              <span style="color:#94a3b8; font-weight:800;">›</span>
+            </div>
+          </div>
+        `;
+      });
+    });
+
+    function openThermalBill(orderId) {
+      const ord = allUserOrders[orderId];
+      if (!ord) return;
+      const d = new Date(ord.createdAt);
+      const dateStr = d.toLocaleDateString('en-GB');
+      const timeStr = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      const isDelivered = ord.status === "delivered";
+
+      if (!isDelivered) {
+        document.getElementById("billModalContent").innerHTML = `
+          <div style="background:linear-gradient(160deg,#4c1d95,#6d28d9,#3b82f6); border-radius:22px; padding:20px 14px 16px; max-width:340px; margin:0 auto; color:#fff; box-shadow:0 12px 28px rgba(109,40,217,0.3);">
+            <div style="text-align:center; margin-bottom:14px;">
+              <div style="font-size:19px; font-weight:800; line-height:1.25;">Order Submitted!<br>Under Verification</div>
+              <div style="font-size:11px; color:#e0e7ff; margin-top:4px;">Instant delivery in 1–5 minutes!</div>
+            </div>
+            <div style="background:#ffffff; color:#0f172a; border-radius:16px; padding:16px; text-align:center;">
+              <div style="font-size:28px; font-weight:800;">🪙 ₹${ord.packAmount}</div>
+              <div style="font-size:11px; color:#64748b; font-weight:700;">Google Play Gift Code • #${ord.orderId}</div>
+              <div style="background:linear-gradient(90deg,#06b6d4,#3b82f6,#ec4899); color:#fff; font-weight:800; font-size:12px; padding:6px; border-radius:6px; margin:10px 0;">
+                Paid ₹${ord.paidAmount} • Saved ₹${ord.discountApplied}
+              </div>
+              <div style="background:#f8fafc; border-radius:10px; padding:10px; font-size:12px; text-align:left; line-height:1.7;">
+                <div style="display:flex; justify-content:space-between;"><span>Date & Time:</span> <b>${dateStr}, ${timeStr}</b></div>
+                <div style="display:flex; justify-content:space-between;"><span>UPI UTR Ref:</span> <b>${ord.utr}</b></div>
+                <div style="display:flex; justify-content:space-between; color:#059669;"><span>Bonus Reward:</span> <b>+${ord.cashbackCoins} Coins</b></div>
+                <div style="display:flex; justify-content:space-between; color:#b45309;"><span>Status:</span> <b>⏳ Verifying (1-5 Mins)</b></div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        document.getElementById("billModalContent").innerHTML = `
+          <div class="dmart-bill-wrap">
+            <div class="dmart-teeth-top"></div>
+            <div class="dmart-paper">
+              <div class="dmart-head">
+                <div class="dmart-store">${CONFIG.RECEIPT_STORE_NAME}</div>
+                <div class="dmart-sub">INSTANT VOUCHER TERMINAL • INDIA</div>
+                <div class="dmart-sub" style="font-weight:700; margin-top:2px;">VERIFIED DIGITAL RECEIPT</div>
+              </div>
+              <div class="dmart-meta">
+                <div><b>BILL NO:</b> ${ord.orderId} &nbsp; <span>${timeStr} hrs</span></div>
+                <div><b>DATE:</b> ${dateStr} &nbsp;&nbsp; <b>UTR:</b> ${ord.utr}</div>
+              </div>
+              <div class="dmart-table-head">
+                <span>ITEM DESCRIPTION</span>
+                <span>AMOUNT</span>
+              </div>
+              <div class="dmart-item-row">
+                <span>1x Google Play ₹${ord.packAmount}</span>
+                <span>₹${ord.packAmount}.00</span>
+              </div>
+              <div class="dmart-item-row" style="color:#047857;">
+                <span>Coin Disc (${ord.coinsUsed} pts)</span>
+                <span>-₹${ord.discountApplied}.00</span>
+              </div>
+              <div class="dmart-item-row" style="color:#4b5563;">
+                <span>Cashback Credited</span>
+                <span>+${ord.cashbackCoins} pts</span>
+              </div>
+              <div class="dmart-total-box">
+                <span style="font-size:14px; font-weight:700;">PAID VIA UPI</span>
+                <span style="font-size:17px; font-weight:700;">₹${ord.paidAmount}.00</span>
+              </div>
+              <div class="dmart-code-box">
+                <div style="font-size:10px; font-weight:700;">16-DIGIT REDEEM CODE</div>
+                <div class="dmart-code-num">${ord.redeemCode}</div>
+                <button class="dmart-copy-btn" onclick="copyText('${ord.redeemCode}')">📋 Copy Code</button>
+              </div>
+              <div class="dmart-footer">
+                <div style="font-size:10px; color:#374151; line-height:1.45;">
+                  <b>THANK YOU FOR SHOPPING!</b><br>
+                  VERIFIED DIGITAL RECEIPT
+                </div>
+                <div style="text-align:right;">
+                  <div class="dmart-sign-text">${CONFIG.SIGNATURE_NAME}</div>
+                  <div class="dmart-sign-label">Auth. Signatory</div>
+                </div>
+              </div>
+            </div>
+            <div class="dmart-teeth-bottom"></div>
+          </div>
+        `;
+      }
+      document.getElementById("billModal").style.display = "flex";
+    }
+
+    function watchAdForCoins() {
+      alert("Showing Rewarded Ad... (+10 Coins added!)");
+      db.ref(`users/${USER_ID}/coins`).transaction(c => (c || 0) + 10);
+    }
+
+    const rewards = new Array(5, 10, 5, 25, 10, 15);
+    const colors = new Array("#e11d48", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6", "#ec4899");
+    let currentRotation = 0;
+
+    function drawWheel() {
+      const canvas = document.getElementById("wheelCanvas");
+      const ctx = canvas.getContext("2d");
+      const arc = (2 * Math.PI) / rewards.length;
+      for (let i = 0; i < rewards.length; i++) {
+        ctx.beginPath();
+        ctx.fillStyle = colors[i];
+        ctx.moveTo(100, 100);
+        ctx.arc(100, 100, 96, i * arc, (i + 1) * arc);
+        ctx.fill();
+        ctx.save();
+        ctx.translate(100, 100);
+        ctx.rotate(i * arc + arc / 2);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 14px sans-serif";
+        ctx.fillText(rewards[i] + " 🪙", 45, 5);
+        ctx.restore();
+      }
+    }
+    drawWheel();
+
+    function openWheelModal() { document.getElementById("wheelModal").style.display = "flex"; }
+
+    function spinWheel() {
+      const btn = document.getElementById("spinBtn");
+      btn.disabled = true;
+          const winIndex = Math.floor(Math.random() * rewards.length);
+      const wonCoins = rewards[winIndex];
+      const extraDeg = 1440 + (360 - (winIndex * 60 + 30)) - 90;
+      currentRotation += extraDeg;
+      document.getElementById("wheelCanvas").style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        db.ref(`users/${USER_ID}/coins`).transaction(c => (c || 0) + wonCoins);
+        alert(`🎉 You won ${wonCoins} Coins!`);
+        btn.disabled = false;
+        closeModal("wheelModal");
+      }, 3100);
+    }
+
+    function switchView(forceOrders = false) {
+      const home = document.getElementById("homeView");
+      const orders = document.getElementById("ordersView");
+      const btn = document.getElementById("toggleOrdersBtn");
+      if (forceOrders || orders.classList.contains("hidden")) {
+        home.classList.add("hidden");
+        orders.classList.remove("hidden");
+        btn.classList.add("active");
+      } else {
+        orders.classList.add("hidden");
+        home.classList.remove("hidden");
+        btn.classList.remove("active");
+      }
+    }
+
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt);
+      alert("Copied: " + txt);
+    }
+  </script>
+</body>
+</html>
