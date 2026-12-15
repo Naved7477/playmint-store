@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayMint Admin Panel</title>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body { background: #f1f5f9; padding: 16px; max-width: 500px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; border: 1px solid #cbd5e1; }
+    input { width: 100%; padding: 10px; border: 1px solid #94a3b8; border-radius: 8px; margin: 8px 0; font-size: 14px; }
+    .btn-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+    .btn-ok { background: #10b981; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .btn-no { background: #ef4444; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .badge { background: #fef3c7; color: #b45309; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2 style="color:#e11d48;">🔐 PlayMint Admin Panel</h2>
+  <div id="adminContent" style="display:none;">
+    <p style="font-size:13px; color:#475569;">Verify UTR in Kotak UPI & paste 16-digit Google Play Code:</p>
+    <div id="pendingOrders">Loading orders...</div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "7477";
+    if (prompt("Enter Admin PIN:") !== ADMIN_PIN) {
+      document.body.innerHTML = "<h3>Access Denied</h3>";
+    } else {
+      document.getElementById("adminContent").style.display = "block";
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDwq4285eWP55EKibckwUVMT3QvFurWycA",
+      authDomain: "https://firebaseapp.com",
+      databaseURL: "https://firebasedatabase.app",
+      projectId: "playmint-store",
+      storageBucket: "playmint-store.firebasestorage.app",
+      messagingSenderId: "377520539730",
+      appId: "1:377520539730:web:8b77ac64cc98265e2e778b"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    db.ref("orders").on("value", (snap) => {
+      const box = document.getElementById("pendingOrders");
+      box.innerHTML = "";
+      const list = new Array();
+      snap.forEach(c => list.push(c.val()));
+      list.reverse();
+
+      list.forEach(ord => {
+        if (ord.status === "pending") {
+          box.innerHTML += `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between;">
+                <strong>#${ord.orderId} • ₹${ord.packAmount} Code</strong>
+                <span class="badge">PENDING</span>
+              </div>
+              <p style="font-size:13px; margin:6px 0;">
+                User: <b>${ord.userName}</b> (${ord.userId})<br>
+                Paid: <b>₹${ord.paidAmount}</b> | UTR: <b style="color:#e11d48;">${ord.utr}</b>
+              </p>
+              <input type="text" id="code_${ord.orderId}" placeholder="Paste 16-Digit Google Play Code" />
+              <div class="btn-row">
+                <button class="btn-ok" onclick="deliverOrder('${ord.orderId}', '${ord.userId}', ${ord.cashbackCoins})">
+                  ✅ Deliver + ${ord.cashbackCoins} Coins
+                </button>
+                <button class="btn-no" onclick="rejectOrder('${ord.orderId}')">❌ Reject</button>
+              </div>
+            </div>
+          `;
+        }
+      });
+      if (box.innerHTML === "") box.innerHTML = "<p>No pending orders right now!</p>";
+    });
+
+    function deliverOrder(orderId, userId, cashbackCoins) {
+      const code = document.getElementById(`code_${orderId}`).value.trim();
+      if (!code) return alert("Pehle Google Play Code paste karein!");
+      db.ref(`orders/${orderId}`).update({ status: "delivered", redeemCode: code, deliveredAt: Date.now() });
+      db.ref(`users/${userId}/coins`).transaction(c => (c || 0) + cashbackCoins);
+      alert(`Order #${orderId} Delivered & Zigzag Bill Updated!`);
+    }
+
+    function rejectOrder(orderId) {
+      if (confirm("Fake UTR hai? Order reject karein?")) {
+        db.ref(`orders/${orderId}`).remove();
+      }
+    }
+  </script>
+</body>
+</html>
