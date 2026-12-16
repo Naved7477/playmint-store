@@ -85,7 +85,10 @@
 <body>
   <div class="header">
     <div class="brand">
-      <span class="logo-dot">▶</span> <span id="storeTitle">PLAYMINT STORE</span>
+      <span style="display:inline-flex; align-items:center; justify-content:center; background:#e11d48; color:#fff; padding:4px 8px; border-radius:8px; font-size:11px; font-weight:900; gap:4px;">
+  🛍️ PS
+         <span id="storeTitle">PLAYMINT STORE</span>
+      </span>
     </div>
     <button class="orders-btn" id="toggleOrdersBtn" onclick="switchView()">
       🧾 My Bills (<span id="billCount">0</span>)
@@ -103,7 +106,14 @@
           <span>🛡️ SAFE</span>
         </div>
       </div>
-      <div style="font-size: 30px;">🎮</div>
+      <div style="width:46px; height:46px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; display:flex; align-items:center; justify-content:center;">
+  <svg width="26" height="26" viewBox="0 0 24 24">
+    <path fill="#4285F4" d="M3 2.5v19l10.5-9.5L3 2.5z"/>
+    <path fill="#34A853" d="M3 2.5l10.5 9.5 3.5-3.5L5.2 1.8C4.1 1.2 3 1.7 3 2.5z"/>
+    <path fill="#FBBC05" d="M17 8.5l-3.5 3.5 3.5 3.5 4.2-2.4c1.1-.6 1.1-1.6 0-2.2L17 8.5z"/>
+    <path fill="#EA4335" d="M3 21.5c0 .8 1.1 1.3 2.2.7L17 15.5l-3.5-3.5L3 21.5z"/>
+  </svg>
+      </div>
     </div>
 
     <div class="stats-grid">
@@ -111,6 +121,8 @@
         <span class="pill-tag">Coins Balance</span>
         <div class="coin-val">🪙 <span id="coinBalance">0</span></div>
         <button class="action-mini-btn" onclick="watchAdForCoins()">▶ Watch Ad (+10 Coins)</button>
+        <div style="margin-top:6px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px; padding:4px; text-align:center; font-size:9px; color:#64748b;">📢 Mini Banner Ad</div>
+        
       </div>
       <div class="stat-card">
         <span class="pill-tag gold">Lucky Wheel</span>
@@ -243,6 +255,7 @@
     document.getElementById("storeTitle").innerText = CONFIG.APP_TITLE;
     document.getElementById("supportLink").href = `https://t.me{CONFIG.SUPPORT_USERNAME}`;
     document.getElementById("upiIdText").innerText = CONFIG.UPI_ID;
+    renderPacks();
 
     let userCoins = 0;
     let selectedPack = null;
@@ -476,54 +489,59 @@
       document.getElementById("billModal").style.display = "flex";
     }
 
-    function watchAdForCoins() {
-      alert("Showing Rewarded Ad... (+10 Coins added!)");
-      db.ref(`users/${USER_ID}/coins`).transaction(c => (c || 0) + 10);
-    }
+    const rewards = new Array(5, 10, 5, 50, 15, 20);
+const colors = new Array("#e11d48", "#f59e0b", "#10b981", "#8b5cf6", "#3b82f6", "#ec4899");
+let currentRotation = 0;
 
-    const rewards = new Array(5, 10, 5, 25, 10, 15);
-    const colors = new Array("#e11d48", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6", "#ec4899");
-    let currentRotation = 0;
+function drawWheel() {
+  const canvas = document.getElementById("wheelCanvas");
+  const ctx = canvas.getContext("2d");
+  const arc = (2 * Math.PI) / rewards.length;
+  for (let i = 0; i < rewards.length; i++) {
+    ctx.beginPath();
+    ctx.fillStyle = colors[i];
+    ctx.moveTo(100, 100);
+    ctx.arc(100, 100, 96, i * arc, (i + 1) * arc);
+    ctx.fill();
+    ctx.save();
+    ctx.translate(100, 100);
+    ctx.rotate(i * arc + arc / 2);
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 14px sans-serif";
+    ctx.fillText(rewards[i] + " 🪙", 42, 5);
+    ctx.restore();
+  }
+}
+drawWheel();
 
-    function drawWheel() {
-      const canvas = document.getElementById("wheelCanvas");
-      const ctx = canvas.getContext("2d");
-      const arc = (2 * Math.PI) / rewards.length;
-      for (let i = 0; i < rewards.length; i++) {
-        ctx.beginPath();
-        ctx.fillStyle = colors[i];
-        ctx.moveTo(100, 100);
-        ctx.arc(100, 100, 96, i * arc, (i + 1) * arc);
-        ctx.fill();
-        ctx.save();
-        ctx.translate(100, 100);
-        ctx.rotate(i * arc + arc / 2);
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 14px sans-serif";
-        ctx.fillText(rewards[i] + " 🪙", 45, 5);
-        ctx.restore();
-      }
-    }
-    drawWheel();
+function openWheelModal() { document.getElementById("wheelModal").style.display = "flex"; }
 
-    function openWheelModal() { document.getElementById("wheelModal").style.display = "flex"; }
+function spinWheel() {
+  const btn = document.getElementById("spinBtn");
+  btn.disabled = true;
 
-    function spinWheel() {
-      const btn = document.getElementById("spinBtn");
-      btn.disabled = true;
-          const winIndex = Math.floor(Math.random() * rewards.length);
-      const wonCoins = rewards[winIndex];
-      const extraDeg = 1440 + (360 - (winIndex * 60 + 30)) - 90;
-      currentRotation += extraDeg;
-      document.getElementById("wheelCanvas").style.transform = `rotate(${currentRotation}deg)`;
+  const rand = Math.random() * 100;
+  let winIndex = 0;
+  if (rand < 35) winIndex = 0;       // 35% -> 5 Coins
+  else if (rand < 60) winIndex = 1;  // 25% -> 10 Coins
+  else if (rand < 82) winIndex = 2;  // 22% -> 5 Coins
+  else if (rand < 87) winIndex = 3;  // 5%  -> 50 Coins (Rare!)
+  else if (rand < 95) winIndex = 4;  // 8%  -> 15 Coins
+  else winIndex = 5;                 // 5%  -> 20 Coins
 
-      setTimeout(() => {
-        db.ref(`users/${USER_ID}/coins`).transaction(c => (c || 0) + wonCoins);
-        alert(`🎉 You won ${wonCoins} Coins!`);
-        btn.disabled = false;
-        closeModal("wheelModal");
-      }, 3100);
-    }
+  const wonCoins = rewards[winIndex];
+  const extraDeg = 1440 + (360 - (winIndex * 60 + 30)) - 90;
+  currentRotation += extraDeg;
+  document.getElementById("wheelCanvas").style.transform = `rotate(${currentRotation}deg)`;
+
+  setTimeout(() => {
+    db.ref(`users/${USER_ID}/coins`).transaction(c => (c || 0) + wonCoins);
+    alert(`🎉 You won ${wonCoins} Coins!`);
+    btn.disabled = false;
+    closeModal("wheelModal");
+  }, 3100);
+}
+    
 
     function switchView(forceOrders = false) {
       const home = document.getElementById("homeView");
