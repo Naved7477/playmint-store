@@ -293,7 +293,140 @@
   </div>
 
   <div class="ad-banner">📢 Bottom Banner Ad Space (Adsgram / Monetag)</div>
-    <script>
+ = "upi://pay?pa=" + CONFIG.UPI_ID + "&pn=" + encodeURIComponent(CONFIG.APP_TITLE) + "&am=" + price + "&cu=INR";
+      document.getElementById("upiQrImg").src = "https://qrserver.com" + encodeURIComponent(upiUrl);
+      document.getElementById("utrInput").value = "";
+      document.getElementById("checkoutModal").style.display = "flex";
+    }
+
+          function submitOrder() {
+      const utr = document.getElementById("utrInput").value.trim();
+      if (utr.length < 10) {
+        alert("Please enter a valid 12-digit UPI UTR / Reference number!");
+        return;
+      }
+'<div style="display:flex; justify-content:space-between; color:#059669;"><span>Bonus Reward:</span> <b>+' + ord.cashbackCoins + ' Coins</b></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      } else {
+        document.getElementById("billModalContent").innerHTML =
+          '<div class="dmart-bill-wrap">' +
+            '<div class="dmart-teeth-top"></div>' +
+            '<div class="dmart-paper">' +
+              '<div class="dmart-head">' +
+                '<div class="dmart-store">' + CONFIG.RECEIPT_STORE_NAME + '</div>' +
+                '<div class="dmart-sub">INSTANT VOUCHER TERMINAL • INDIA</div>' +
+                '<div class="dmart-sub" style="font-weight:700; margin-top:2px;">VERIFIED DIGITAL RECEIPT</div>' +
+              '</div>' +
+              '<div class="dmart-meta">' +
+                '<div><b>BILL NO:</b> ' + ord.orderId + ' &nbsp; <span>' + timeStr + ' hrs</span></div>' +
+                '<div><b>DATE:</b> ' + dateStr + ' &nbsp;&nbsp; <b>UTR:</b> ' + ord.utr + '</div>' +
+              '</div>' +
+              '<div class="dmart-table-head"><span>ITEM DESCRIPTION</span><span>AMOUNT</span></div>' +
+              '<div class="dmart-item-row"><span>1x Google Play ₹' + ord.packAmount + '</span><span>₹' + ord.packAmount + '.00</span></div>' +
+              '<div class="dmart-item-row" style="color:#047857;"><span>Coin Disc (' + ord.coinsUsed + ' pts)</span><span>-₹' + ord.discountApplied + '.00</span></div>' +
+              '<div class="dmart-item-row" style="color:#4b5563;"><span>Cashback Credited</span><span>+' + ord.cashbackCoins + ' pts</span></div>' +
+              '<div class="dmart-total-box"><span style="font-size:14px; font-weight:700;">PAID VIA UPI</span><span style="font-size:17px; font-weight:700;">₹' + ord.paidAmount + '.00</span></div>' +
+              '<div class="dmart-code-box">' +
+                '<div style="font-size:10px; font-weight:700;">16-DIGIT REDEEM CODE</div>' +
+                '<div class="dmart-code-num">' + ord.redeemCode + '</div>' +
+                '<button class="dmart-copy-btn" onclick="copyText(\'' + ord.redeemCode + '\')">📋 Copy Code</button>' +
+              '</div>' +
+              '<div class="dmart-footer">' +
+                '<div style="font-size:10px; color:#374151; line-height:1.45;"><b>THANK YOU FOR SHOPPING!</b><br>VERIFIED DIGITAL RECEIPT</div>' +
+                '<div style="text-align:right;"><div class="dmart-sign-text">' + CONFIG.SIGNATURE_NAME + '</div><div class="dmart-sign-label">Auth. Signatory</div></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="dmart-teeth-bottom"></div>' +
+          '</div>';
+      }
+      document.getElementById("billModal").style.display = "flex";
+    }
+
+    db.ref("users").orderByChild("coins").limitToLast(10).on("value", function(snap) {
+      const box = document.getElementById("leaderboardList");
+      const arr = new Array();
+      snap.forEach(function(c) { arr.push(c.val()); });
+      arr.reverse();
+      box.innerHTML = "";
+      arr.forEach(function(u, idx) {
+        const badge = idx === 0 ? "🥇" : (idx === 1 ? "🥈" : (idx === 2 ? "🥉" : "#" + (idx + 1)));
+        const tick = (u.isVip && (!u.vipExpiry || u.vipExpiry > Date.now())) ? " ☑️" : "";
+        box.innerHTML +=
+          '<div class="lb-row">' +
+            '<span>' + badge + ' ' + (u.name || "Player") + tick + '</span>' +
+            '<span style="color:#e11d48;">🪙 ' + (u.coins || 0) + '</span>' +
+          '</div>';
+      });
+    });
+
+    function watchAdForCoins() {
+      alert("Showing Rewarded Ad... (+10 Coins added!)");
+      db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 10; });
+    }
+
+    const rewards = new Array(5, 10, 5, 50, 15, 20);
+          const colors = new Array("#e11d48", "#f59e0b", "#10b981", "#8b5cf6", "#3b82f6", "#ec4899");
+    let currentRotation = 0;
+
+    function drawWheel() {
+      const canvas = document.getElementById("wheelCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const arc = (2 * Math.PI) / rewards.length;
+      for (let i = 0; i < rewards.length; i++) {
+        ctx.beginPath();
+        ctx.fillStyle = colors[i];
+        ctx.moveTo(95, 95);
+        ctx.arc(95, 95, 90, i * arc, (i + 1) * arc);
+        ctx.fill();
+        ctx.save();
+        ctx.translate(95, 95);
+        ctx.rotate(i * arc + arc / 2);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText(rewards[i] + " 🪙", 40, 5);
+        ctx.restore();
+      }
+    }
+    drawWheel();
+
+    function openWheelModal() { document.getElementById("wheelModal").style.display = "flex"; }
+
+    function spinWheel() {
+      const btn = document.getElementById("spinBtn");
+      btn.disabled = true;
+      const rand = Math.random() * 100;
+      let winIndex = rand < 35 ? 0 : (rand < 60 ? 1 : (rand < 82 ? 2 : (rand < 87 ? 3 : (rand < 95 ? 4 : 5))));
+      const wonCoins = rewards[winIndex];
+      currentRotation += 1440 + (360 - (winIndex * 60 + 30)) - 90;
+      document.getElementById("wheelCanvas").style.transform = "rotate(" + currentRotation + "deg)";
+      setTimeout(function() {
+        db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + wonCoins; });
+        alert("🎉 You won " + wonCoins + " Coins!");
+        btn.disabled = false;
+        closeModal("wheelModal");
+      }, 3100);
+    }
+
+    let tapCount = 0;
+    let tapTimer = null;
+    let tapTimeLeft = 10;
+
+    function openTapGame() {
+      tapCount = 0;
+      tapTimeLeft = 10;
+      clearInterval(tapTimer);
+      tapTimer = null;
+      document.getElementById("tapScoreDisplay").innerText = "0 / 30 Taps (10s)";
+      document.getElementById("tapGameModal").style.display = "flex";
+    }
+
+    function registerTap() {
+      if (!tapTimer) {
+        tapTimer = setInterval(function() {
+  <script>
     const CONFIG = {
       APP_TITLE: "PLAYMINT STORE",
       RECEIPT_STORE_NAME: "PLAYMINT DIGITAL STORE",
@@ -318,20 +451,20 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    const PACKS = new Array(
+    const PACKS = [
       { id: "gp10",  amount: 10,  freeCap: 3,  vipCap: 5,  cashback: 15 },
       { id: "gp30",  amount: 30,  freeCap: 5,  vipCap: 10, cashback: 40 },
       { id: "gp50",  amount: 50,  freeCap: 8,  vipCap: 15, cashback: 75 },
       { id: "gp100", amount: 100, freeCap: 15, vipCap: 25, cashback: 150 },
       { id: "gp799", amount: 799, freeCap: 30, vipCap: 50, cashback: 500 }
-    );
+    ];
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
     const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
     const USER_ID = tgUser ? String(tgUser.id) : "guest_test_user";
-    const USER_NAME = tgUser ? (tgUser.first_name + (tgUser.username ? " (@" + tgUser.username + ")" : "")) : "Guest Player";
+    const USER_NAME = tgUser ? (tgUser.first_name + (tgUser.username ? " (@" + tgUser.username + ")" : "")) : "Naved";
     const START_PARAM = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null;
 
     document.getElementById("upiIdText").innerText = CONFIG.UPI_ID;
@@ -349,6 +482,38 @@
     let coinsToDeduct = 0;
     let allUserOrders = {};
     const todayKey = new Date().toISOString().slice(0, 10);
+
+    function renderPacks() {
+      const container = document.getElementById("packsContainer");
+      if (!container) return;
+      container.innerHTML = "";
+      PACKS.forEach(function(pack) {
+        const cap = isVip ? pack.vipCap : pack.freeCap;
+        const affordable = Math.floor(userCoins / CONFIG.COINS_PER_RUPEE);
+        const disc = Math.min(cap, affordable);
+        const finalPrice = pack.amount - disc;
+
+        container.innerHTML +=
+          '<div class="pack-card" onclick="openPackCheckout(\'' + pack.id + '\')">' +
+            '<div class="gplay-icon">' +
+              '<svg width="24" height="24" viewBox="0 0 24 24">' +
+                '<path fill="#4285F4" d="M3 2.5v19l10.5-9.5L3 2.5z"/>' +
+                '<path fill="#34A853" d="M3 2.5l10.5 9.5 3.5-3.5L5.2 1.8C4.1 1.2 3 1.7 3 2.5z"/>' +
+                '<path fill="#FBBC05" d="M17 8.5l-3.5 3.5 3.5 3.5 4.2-2.4c1.1-.6 1.1-1.6 0-2.2L17 8.5z"/>' +
+                '<path fill="#EA4335" d="M3 21.5c0 .8 1.1 1.3 2.2.7L17 15.5l-3.5-3.5L3 21.5z"/>' +
+              '</svg>' +
+            '</div>' +
+            '<div class="pack-title">₹' + pack.amount + ' Google Play</div>' +
+            '<div class="pack-sub">' + (isVip ? 'VIP Cap: ₹' + cap + ' Off' : 'Max Cap: ₹' + cap + ' Off') + '</div>' +
+            '<div class="pack-price-tag">' +
+              (disc > 0 ? '<span style="text-decoration:line-through;color:#94a3b8;font-size:11px;">₹' + pack.amount + '</span> ' : '') +
+              'Pay ₹' + finalPrice +
+            '</div>' +
+            '<div class="cashback-tag">+' + pack.cashback + ' coins cashback</div>' +
+          '</div>';
+      });
+    }
+    renderPacks();
 
     db.ref("users/" + USER_ID).on("value", function(snap) {
       if (!snap.exists()) {
@@ -383,38 +548,6 @@
       }
       renderPacks();
     });
-
-    function renderPacks() {
-      const container = document.getElementById("packsContainer");
-      if (!container) return;
-      container.innerHTML = "";
-      PACKS.forEach(function(pack) {
-        const cap = isVip ? pack.vipCap : pack.freeCap;
-        const affordable = Math.floor(userCoins / CONFIG.COINS_PER_RUPEE);
-        const disc = Math.min(cap, affordable);
-        const finalPrice = pack.amount - disc;
-
-        container.innerHTML +=
-          '<div class="pack-card" onclick="openPackCheckout(\'' + pack.id + '\')">' +
-            '<div class="gplay-icon">' +
-              '<svg width="24" height="24" viewBox="0 0 24 24">' +
-                '<path fill="#4285F4" d="M3 2.5v19l10.5-9.5L3 2.5z"/>' +
-                '<path fill="#34A853" d="M3 2.5l10.5 9.5 3.5-3.5L5.2 1.8C4.1 1.2 3 1.7 3 2.5z"/>' +
-                '<path fill="#FBBC05" d="M17 8.5l-3.5 3.5 3.5 3.5 4.2-2.4c1.1-.6 1.1-1.6 0-2.2L17 8.5z"/>' +
-                '<path fill="#EA4335" d="M3 21.5c0 .8 1.1 1.3 2.2.7L17 15.5l-3.5-3.5L3 21.5z"/>' +
-              '</svg>' +
-            '</div>' +
-            '<div class="pack-title">₹' + pack.amount + ' Google Play</div>' +
-            '<div class="pack-sub">' + (isVip ? 'VIP Cap: ₹' + cap + ' Off' : 'Max Cap: ₹' + cap + ' Off') + '</div>' +
-            '<div class="pack-price-tag">' +
-              (disc > 0 ? '<span style="text-decoration:line-through;color:#94a3b8;font-size:11px;">₹' + pack.amount + '</span> ' : '') +
-              'Pay ₹' + finalPrice +
-            '</div>' +
-            '<div class="cashback-tag">+' + pack.cashback + ' coins cashback</div>' +
-          '</div>';
-      });
-    }
-    renderPacks();
 
     function openPackCheckout(packId) {
       selectedPack = PACKS.find(function(p) { return p.id === packId; });
@@ -460,7 +593,7 @@
       document.getElementById("checkoutModal").style.display = "flex";
     }
 
-          function submitOrder() {
+    function submitOrder() {
       const utr = document.getElementById("utrInput").value.trim();
       if (utr.length < 10) {
         alert("Please enter a valid 12-digit UPI UTR / Reference number!");
@@ -501,7 +634,7 @@
         utr: utr,
         status: "pending",
         redeemCode: "",
-        createdAt: Date.now()
+                createdAt: Date.now()
       };
 
       db.ref("orders/" + orderId).set(orderObj);
@@ -638,7 +771,7 @@
     }
 
     const rewards = new Array(5, 10, 5, 50, 15, 20);
-          const colors = new Array("#e11d48", "#f59e0b", "#10b981", "#8b5cf6", "#3b82f6", "#ec4899");
+    const colors = new Array("#e11d48", "#f59e0b", "#10b981", "#8b5cf6", "#3b82f6", "#ec4899");
     let currentRotation = 0;
 
     function drawWheel() {
@@ -688,7 +821,7 @@
     function openTapGame() {
       tapCount = 0;
       tapTimeLeft = 10;
-      clearInterval(tapTimer);
+            clearInterval(tapTimer);
       tapTimer = null;
       document.getElementById("tapScoreDisplay").innerText = "0 / 30 Taps (10s)";
       document.getElementById("tapGameModal").style.display = "flex";
@@ -755,3 +888,5 @@
   </script>
 </body>
 </html>
+        
+    
