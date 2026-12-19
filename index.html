@@ -12,7 +12,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
     body { background: #f4f6f9; color: #0f172a; padding-bottom: 122px; user-select: none; }
     .header { background: #ffffff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 50; }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; color: #0f172a; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; color: #0f172a; }
     .wallet-pill { background: #fff1f2; border: 1px solid #fecdd3; color: #e11d48; padding: 6px 12px; border-radius: 20px; font-weight: 800; font-size: 12px; display: flex; align-items: center; gap: 5px; }
     .container { max-width: 480px; margin: 0 auto; padding: 14px; }
     .banner { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
@@ -22,7 +22,7 @@
     .mid-banner-ad { background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 10px; text-align: center; font-size: 11px; font-weight: 700; color: #64748b; margin-bottom: 14px; }
     .limit-bar { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 12px; font-size: 11px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .packs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .pack-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px 10px; text-align: center; cursor: pointer; position: relative; }
+    .pack-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px 10px; text-align: center; cursor: pointer; }
     .pack-card:active { transform: scale(0.97); }
     .gplay-icon { width: 42px; height: 42px; margin: 0 auto 8px; background: #f8fafc; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 1px solid #e2e8f0; }
     .pack-title { font-size: 14px; font-weight: 800; color: #0f172a; }
@@ -77,10 +77,15 @@
   </style>
 </head>
 <body>
-  <!-- TOP BAR -->
   <div class="header">
     <div class="brand">
-      <span style="display:inline-flex; align-items:center; background:#e11d48; color:#fff; padding:4px 8px; border-radius:8px; font-size:11px; font-weight:900; gap:4px;">🛍️ S</span>
+      <div style="width:32px; height:32px; background:#e11d48; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M9 7V6a3 3 0 0 1 6 0v1" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M5 7h14l1.2 13H3.8L5 7z" fill="#ffffff"/>
+          <path d="M9.5 11.5h5l-5 3.5h5l-5 3.5" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
       <span>PLAYMINT STORE</span>
     </div>
     <div class="wallet-pill">
@@ -88,7 +93,7 @@
     </div>
   </div>
 
-  <!-- TAB 1: HOME (GOOGLE PLAY STORE + LIMITS) -->
+  <!-- TAB 1: HOME -->
   <div class="container" id="tabHome">
     <div class="banner">
       <div>
@@ -96,7 +101,7 @@
         <p>Coins Discount + Instant Receipt</p>
         <div class="badge-row">
           <span>100% GENUINE</span>
-<span id="speedBadgeText">• 20 Sec Delivery</span>
+          <span id="speedBadgeText">• 20 Sec Delivery</span>
         </div>
       </div>
       <div style="width:44px; height:44px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; display:flex; align-items:center; justify-content:center;">
@@ -109,25 +114,19 @@
       </div>
     </div>
 
-    <!-- BANNER AD 1 (MIDDLE) -->
-    <div class="mid-banner-ad">
-      📢 Sponsored Banner Ad Space (Adsgram / Monetag)
-    </div>
+    <div class="mid-banner-ad">📢 Sponsored Banner Ad Space (Adsgram / Monetag)</div>
 
-    <!-- DAILY LIMIT BAR -->
     <div class="limit-bar">
       <span id="limitText">Daily Limit: ₹0 / ₹1,000 Used</span>
-      <span style="color:#e11d48; cursor:pointer;" onclick="switchTab('profile')">Get VIP ></span>
+      <span style="color:#e11d48; cursor:pointer;" onclick="switchTab('profile')">Get VIP ›</span>
     </div>
 
-    <!-- GOOGLE PLAY PACKS GRID -->
     <div class="packs-grid" id="packsContainer"></div>
   </div>
 
   <!-- TAB 2: EARN (3 MINI-GAMES + WATCH AD) -->
   <div class="container hidden" id="tabEarn">
     <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">🎮 Play & Earn Coins (Boost Rank)</h3>
-
     <div class="game-card">
       <div>
         <div style="font-size:14px; font-weight:800;">📺 Watch Rewarded Ad</div>
@@ -135,7 +134,6 @@
       </div>
       <button class="game-btn" onclick="watchAdForCoins()">+10 🪙</button>
     </div>
-
     <div class="game-card">
       <div>
         <div style="font-size:14px; font-weight:800;">🎡 Game 1: Lucky Spin Wheel</div>
@@ -143,7 +141,6 @@
       </div>
       <button class="game-btn" style="background:#f59e0b;" onclick="openWheelModal()">Spin</button>
     </div>
-
     <div class="game-card">
       <div>
         <div style="font-size:14px; font-weight:800;">⚡ Game 2: 10-Sec Speed Tapper</div>
@@ -151,7 +148,6 @@
       </div>
       <button class="game-btn" style="background:#10b981;" onclick="openTapGame()">Play</button>
     </div>
-
     <div class="game-card">
       <div>
         <div style="font-size:14px; font-weight:800;">🎁 Game 3: Mystery Flip Card</div>
@@ -161,27 +157,24 @@
     </div>
   </div>
 
-  <!-- TAB 3: LEADERBOARD + WEEKLY PRIZES -->
+  <!-- TAB 3: LEADERBOARD -->
   <div class="container hidden" id="tabLeaderboard">
     <div class="prize-banner">
       <div style="font-size:11px; font-weight:800; opacity:0.9;">🏆 WEEKLY LEADERBOARD PRIZES</div>
       <div style="font-size:15px; font-weight:800; margin-top:4px;">🥇 ₹30 Code • 🥈 ₹10 Code • 🥉 200 Coins</div>
       <div style="font-size:10px; margin-top:4px;">Earn coins via games, ads & orders to climb!</div>
     </div>
-    <div id="leaderboardList">
-      <p style="text-align:center; color:#94a3b8; padding:20px;">Loading top players...</p>
-    </div>
+    <div id="leaderboardList"><p style="text-align:center; color:#94a3b8; padding:20px;">Loading top players...</p></div>
   </div>
 
-  <!-- TAB 4: PROFILE + VIP PLANS + COMPARISON TABLE -->
+  <!-- TAB 4: PROFILE + VIP PLANS + TABLE -->
   <div class="container hidden" id="tabProfile">
     <div class="profile-red-card">
-      <div class="avatar-circle" id="profAvatar">P</div>
-      <div style="font-size:17px; font-weight:800;" id="profName">Player Name</div>
+      <div class="avatar-circle" id="profAvatar">N</div>
+      <div style="font-size:17px; font-weight:800;" id="profName">Loading...</div>
       <div style="font-size:11px; opacity:0.9; margin-top:2px; cursor:pointer;" onclick="copyText(USER_ID)">
-        USER ID: <span id="profId">000000</span> 📋
+        USER ID: <span id="profId">...</span> 📋
       </div>
-
       <div id="vipUpgradeBox">
         <div style="font-size:11px; font-weight:800; margin-top:10px; background:rgba(0,0,0,0.2); padding:4px 10px; border-radius:20px; display:inline-block;">
           👑 Unlock Blue Tick ☑️ + Unlimited Buy + 2X Off
@@ -194,7 +187,6 @@
       </div>
     </div>
 
-    <!-- FREE VS VIP COMPARISON TABLE -->
     <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:12px; margin-bottom:12px;">
       <div style="font-size:12px; font-weight:800; margin-bottom:8px; color:#0f172a;">💎 Free vs VIP Benefits</div>
       <table style="width:100%; border-collapse:collapse; font-size:11px; text-align:center;">
@@ -203,116 +195,60 @@
           <th style="padding:6px;">Free</th>
           <th style="padding:6px; color:#e11d48;">VIP ☑️</th>
         </tr>
-        <tr style="border-top:1px solid #f1f5f9;">
-          <td style="padding:6px; text-align:left; font-weight:700;">Redeem Codes</td>
-          <td>✅</td>
-          <td>✅</td>
-        </tr>
-        <tr style="border-top:1px solid #f1f5f9;">
-          <td style="padding:6px; text-align:left; font-weight:700;">Daily Limit</td>
-          <td>₹1,000</td>
-          <td style="font-weight:800; color:#059669;">Unlimited</td>
-        </tr>
-        <tr style="border-top:1px solid #f1f5f9;">
-          <td style="padding:6px; text-align:left; font-weight:700;">Coins Discount</td>
-          <td>Normal</td>
-          <td style="font-weight:800; color:#e11d48;">2X Extra</td>
-        </tr>
-        <tr style="border-top:1px solid #f1f5f9;">
-          <td style="padding:6px; text-align:left; font-weight:700;">Delivery Speed</td>
-          <td>20 Sec</td>
-          <td style="font-weight:800; color:#059669;">⚡ Instant</td>
-        </tr>
-        <tr style="border-top:1px solid #f1f5f9;">
-          <td style="padding:6px; text-align:left; font-weight:700;">Blue Tick Badge</td>
-          <td>❌</td>
-          <td>☑️</td>
-        </tr>
-        <tr style="border-top:1px solid #f1f5f9;">
-          <td style="padding:6px; text-align:left; font-weight:700;">VIP Leaderboard</td>
-          <td>❌</td>
-          <td>✅</td>
-        </tr>
+        <tr style="border-top:1px solid #f1f5f9;"><td style="padding:6px; text-align:left; font-weight:700;">Redeem Codes</td><td>✅</td><td>✅</td></tr>
+        <tr style="border-top:1px solid #f1f5f9;"><td style="padding:6px; text-align:left; font-weight:700;">Daily Limit</td><td>₹1,000</td><td style="font-weight:800; color:#059669;">Unlimited</td></tr>
+        <tr style="border-top:1px solid #f1f5f9;"><td style="padding:6px; text-align:left; font-weight:700;">Coins Discount</td><td>Normal</td><td style="font-weight:800; color:#e11d48;">2X Extra</td></tr>
+        <tr style="border-top:1px solid #f1f5f9;"><td style="padding:6px; text-align:left; font-weight:700;">Delivery Speed</td><td>20 Sec</td><td style="font-weight:800; color:#059669;">⚡ Instant</td></tr>
+        <tr style="border-top:1px solid #f1f5f9;"><td style="padding:6px; text-align:left; font-weight:700;">Blue Tick Badge</td><td>❌</td><td>☑️</td></tr>
+        <tr style="border-top:1px solid #f1f5f9;"><td style="padding:6px; text-align:left; font-weight:700;">VIP Leaderboard</td><td>❌</td><td>✅</td></tr>
       </table>
     </div>
 
-    <div class="menu-row" onclick="switchTab('orders')">
-      <span>🧾 My Orders & Thermal Bills (<span id="billCount">0</span>)</span>
-      <span>›</span>
-    </div>
-    <div class="menu-row" onclick="shareAndEarn()">
-      <span>🔗 Share & Earn (+25 Coins / Friend)</span>
-      <span>›</span>
-    </div>
-    <div class="menu-row" onclick="window.location.href='policies.html'">
-      <span>📜 Terms, Privacy & App Rules</span>
-      <span>›</span>
-    </div>
-    <div class="menu-row" onclick="window.open('https://t.me')">
-      <span>💬 Priority Support (@naved_games)</span>
-      <span>›</span>
-    </div>
+    <div class="menu-row" onclick="switchTab('orders')"><span>🧾 My Orders & Thermal Bills (<span id="billCount">0</span>)</span><span>›</span></div>
+    <div class="menu-row" onclick="shareAndEarn()"><span>🔗 Share & Earn (+25 Coins / Friend)</span><span>›</span></div>
+    <div class="menu-row" onclick="window.location.href='policies.html'"><span>📜 Terms, Privacy & App Rules</span><span>›</span></div>
+    <div class="menu-row" onclick="window.open('https://t.me')"><span>💬 Priority Support (@naved_games)</span><span>›</span></div>
   </div>
 
-  <!-- SUB-VIEW: MY ORDERS & BILLS -->
+  <!-- SUB-VIEW: MY ORDERS -->
   <div class="container hidden" id="tabOrders">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
       <span style="font-size:13px; font-weight:800;">🧾 My Orders & Bills</span>
       <button onclick="switchTab('profile')" style="background:#fff; border:1px solid #cbd5e1; padding:5px 10px; border-radius:8px; font-size:11px; font-weight:700;">← Profile</button>
     </div>
-    <div id="ordersList">
-      <p style="text-align:center; color:#94a3b8; padding:40px 0;">No orders yet</p>
-    </div>
+    <div id="ordersList"><p style="text-align:center; color:#94a3b8; padding:40px 0;">No orders yet</p></div>
   </div>
-    <!-- CHECKOUT MODAL (FOR CODES & VIP PLANS) -->
+
+  <!-- MODALS -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <span id="modalTitle">UPI Payment</span>
-        <span style="cursor:pointer;" onclick="closeModal('checkoutModal')">✕</span>
-      </div>
+      <div class="modal-head"><span id="modalTitle">UPI Payment</span><span style="cursor:pointer;" onclick="closeModal('checkoutModal')">✕</span></div>
       <div class="modal-body">
         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
-            <span>Item Price:</span> <strong id="mOrigPrice">₹10</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:13px; color:#059669; margin-bottom:4px;">
-            <span>Coin Discount:</span> <strong id="mDiscount">-₹0 (0 Coins)</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:#64748b; margin-bottom:8px;">
-            <span>Bonus / Benefit:</span> <strong id="mCashback">+15 Coins</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; border-top:1px dashed #cbd5e1; padding-top:8px;">
-            <span>Payable via UPI:</span> <span style="color:#e11d48;" id="mFinalPrice">₹10</span>
-          </div>
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span>Item Price:</span> <strong id="mOrigPrice">₹10</strong></div>
+          <div style="display:flex; justify-content:space-between; font-size:13px; color:#059669; margin-bottom:4px;"><span>Coin Discount:</span> <strong id="mDiscount">-₹0 (0 Coins)</strong></div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#64748b; margin-bottom:8px;"><span>Bonus / Benefit:</span> <strong id="mCashback">+15 Coins</strong></div>
+          <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; border-top:1px dashed #cbd5e1; padding-top:8px;"><span>Payable via UPI:</span> <span style="color:#e11d48;" id="mFinalPrice">₹10</span></div>
         </div>
         <div style="text-align:center; margin:10px 0;">
           <img id="upiQrImg" src="" alt="UPI QR" style="width:155px; height:155px; border:1px solid #e2e8f0; border-radius:12px; padding:6px;" />
-          <div style="font-size:12px; margin-top:6px; color:#475569;">
-            UPI ID: <strong id="upiIdText">dostkaupi@kotak</strong>
-            <button onclick="copyText(CONFIG.UPI_ID)" style="margin-left:6px; padding:2px 8px; font-size:11px; border-radius:5px; border:1px solid #cbd5e1; background:#fff;">Copy</button>
-          </div>
+          <div style="font-size:12px; margin-top:6px; color:#475569;">UPI ID: <strong id="upiIdText">dostkaupi@kotak</strong> <button onclick="copyText(CONFIG.UPI_ID)" style="margin-left:6px; padding:2px 8px; font-size:11px; border-radius:5px; border:1px solid #cbd5e1; background:#fff;">Copy</button></div>
         </div>
-        <label style="font-size:12px; font-weight:700; color:#334155;">Enter 12-Digit UPI UTR / Ref No.</label>
+                <label style="font-size:12px; font-weight:700; color:#334155;">Enter 12-Digit UPI UTR / Ref No.</label>
         <input type="text" id="utrInput" class="input-field" placeholder="e.g. 434918274019" maxlength="16" />
         <button class="btn-primary" onclick="submitOrder()">Verify & Complete</button>
       </div>
     </div>
   </div>
 
-  <!-- THERMAL BILL MODAL -->
   <div class="modal-overlay" id="billModal">
     <div id="billModalContent" style="width:100%;"></div>
     <button onclick="closeModal('billModal')" style="margin-top:14px; background:#ffffff; color:#0f172a; border:none; padding:9px 22px; border-radius:20px; font-weight:800; font-size:13px; cursor:pointer;">✕ Close Receipt</button>
   </div>
 
-  <!-- GAME 1: SPIN WHEEL MODAL -->
   <div class="modal-overlay" id="wheelModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <span>🎡 Lucky Spin Wheel</span>
-        <span style="cursor:pointer;" onclick="closeModal('wheelModal')">✕</span>
-      </div>
+      <div class="modal-head"><span>🎡 Lucky Spin Wheel</span><span style="cursor:pointer;" onclick="closeModal('wheelModal')">✕</span></div>
       <div class="modal-body" style="text-align:center;">
         <p style="font-size:12px; color:#64748b; margin-bottom:8px;">Win up to 50 Rare Coins!</p>
         <div class="wheel-container">
@@ -324,13 +260,9 @@
     </div>
   </div>
 
-  <!-- GAME 2: 10-SEC SPEED TAPPER MODAL -->
   <div class="modal-overlay" id="tapGameModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <span>⚡ 10-Sec Speed Tapper</span>
-        <span style="cursor:pointer;" onclick="closeModal('tapGameModal')">✕</span>
-      </div>
+      <div class="modal-head"><span>⚡ 10-Sec Speed Tapper</span><span style="cursor:pointer;" onclick="closeModal('tapGameModal')">✕</span></div>
       <div class="modal-body" style="text-align:center;">
         <p style="font-size:12px; color:#64748b;">Tap 30 times in 10 seconds to win <b>+15 Coins</b>!</p>
         <div style="font-size:28px; font-weight:800; margin:12px 0; color:#e11d48;" id="tapScoreDisplay">0 / 30 Taps (10s)</div>
@@ -339,13 +271,9 @@
     </div>
   </div>
 
-  <!-- GAME 3: MYSTERY FLIP CARD MODAL -->
   <div class="modal-overlay" id="cardGameModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <span>🎁 Mystery Flip Card</span>
-        <span style="cursor:pointer;" onclick="closeModal('cardGameModal')">✕</span>
-      </div>
+      <div class="modal-head"><span>🎁 Mystery Flip Card</span><span style="cursor:pointer;" onclick="closeModal('cardGameModal')">✕</span></div>
       <div class="modal-body" style="text-align:center;">
         <p style="font-size:12px; color:#64748b; margin-bottom:14px;">Pick 1 mystery card to reveal your coin prize!</p>
         <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
@@ -357,23 +285,13 @@
     </div>
   </div>
 
-  <!-- 4-TAB BOTTOM NAVIGATION BAR -->
   <div class="bottom-nav">
-    <div class="nav-item active" id="navHome" onclick="switchTab('home')">
-      <span style="font-size:17px;">🏠</span><span>Home</span>
-    </div>
-    <div class="nav-item" id="navEarn" onclick="switchTab('earn')">
-      <span style="font-size:17px;">🪙</span><span>Earn</span>
-    </div>
-    <div class="nav-item" id="navLeaderboard" onclick="switchTab('leaderboard')">
-      <span style="font-size:17px;">🏆</span><span>Ranks</span>
-    </div>
-    <div class="nav-item" id="navProfile" onclick="switchTab('profile')">
-      <span style="font-size:17px;">👤</span><span>Profile</span>
-    </div>
+    <div class="nav-item active" id="navHome" onclick="switchTab('home')"><span style="font-size:17px;">🏠</span><span>Home</span></div>
+    <div class="nav-item" id="navEarn" onclick="switchTab('earn')"><span style="font-size:17px;">🪙</span><span>Earn</span></div>
+    <div class="nav-item" id="navLeaderboard" onclick="switchTab('leaderboard')"><span style="font-size:17px;">🏆</span><span>Ranks</span></div>
+    <div class="nav-item" id="navProfile" onclick="switchTab('profile')"><span style="font-size:17px;">👤</span><span>Profile</span></div>
   </div>
 
-  <!-- BANNER AD 2 (FIXED BOTTOM) -->
   <div class="ad-banner">📢 Bottom Banner Ad Space (Adsgram / Monetag)</div>
     <script>
     const CONFIG = {
@@ -381,8 +299,8 @@
       RECEIPT_STORE_NAME: "PLAYMINT DIGITAL STORE",
       SIGNATURE_NAME: "Shaikh",
       BOT_USERNAME: "PlayMintShopBot",
-      UPI_ID: "8849476637@ptyes",
-      BOT_TOKEN: "9046203271:AAGiFDiFKAPsagUiQRkclymK4le7w3Kng64",
+      UPI_ID: "dostkaupi@kotak",
+      BOT_TOKEN: "APNA_BOT_TOKEN_YAHAN_DALEN",
       ADMIN_CHAT_ID: "8219259239",
       COINS_PER_RUPEE: 100
     };
@@ -400,51 +318,44 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    const PACKS = [
+    const PACKS = new Array(
       { id: "gp10",  amount: 10,  freeCap: 3,  vipCap: 5,  cashback: 15 },
       { id: "gp30",  amount: 30,  freeCap: 5,  vipCap: 10, cashback: 40 },
       { id: "gp50",  amount: 50,  freeCap: 8,  vipCap: 15, cashback: 75 },
       { id: "gp100", amount: 100, freeCap: 15, vipCap: 25, cashback: 150 },
       { id: "gp799", amount: 799, freeCap: 30, vipCap: 50, cashback: 500 }
-    ];
+    );
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
     const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
     const USER_ID = tgUser ? String(tgUser.id) : "guest_test_user";
-    const USER_NAME = tgUser ? (tgUser.first_name + (tgUser.username ? " (@" + tgUser.username + ")" : "")) : "Test Player";
+    const USER_NAME = tgUser ? (tgUser.first_name + (tgUser.username ? " (@" + tgUser.username + ")" : "")) : "Guest Player";
     const START_PARAM = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null;
 
     document.getElementById("upiIdText").innerText = CONFIG.UPI_ID;
     document.getElementById("profAvatar").innerText = USER_NAME.charAt(0).toUpperCase();
+    document.getElementById("profName").innerText = USER_NAME;
     document.getElementById("profId").innerText = USER_ID;
 
     let userCoins = 0;
     let isVip = false;
     let todaySpent = 0;
-    let checkoutMode = "pack"; // "pack" or "vip"
+    let checkoutMode = "pack";
     let selectedPack = null;
     let selectedVip = null;
     let calculatedDiscount = 0;
     let coinsToDeduct = 0;
     let allUserOrders = {};
-
     const todayKey = new Date().toISOString().slice(0, 10);
 
-    // Load User Profile + Referral Bonus
     db.ref("users/" + USER_ID).on("value", function(snap) {
       if (!snap.exists()) {
         db.ref("users/" + USER_ID).set({
-          name: USER_NAME,
-          coins: 0,
-          isVip: false,
-          vipExpiry: 0,
-          dailySpentDate: todayKey,
-          dailySpent: 0,
-          joinedAt: Date.now()
+          name: USER_NAME, coins: 0, isVip: false, vipExpiry: 0,
+          dailySpentDate: todayKey, dailySpent: 0, joinedAt: Date.now()
         });
-        // Check Referral Bonus (+25 Coins to Inviter)
         if (START_PARAM && START_PARAM !== USER_ID) {
           db.ref("users/" + START_PARAM + "/coins").transaction(function(c) { return (c || 0) + 25; });
         }
@@ -456,11 +367,10 @@
       isVip = Boolean(data.isVip && (!data.vipExpiry || data.vipExpiry > Date.now()));
       todaySpent = (data.dailySpentDate === todayKey) ? (data.dailySpent || 0) : 0;
 
-      // Update Top Bar & Profile UI
       document.getElementById("topCoinBalance").innerText = userCoins;
       document.getElementById("topVipBadge").innerText = isVip ? "☑️ VIP" : "";
-      document.getElementById("profName").innerHTML = USER_NAME + (isVip ? ' <span title="VIP Verified">☑️</span>' : '');
-      document.getElementById("speedBadgeText").innerText = isVip ? "⚡ Instant VIP Delivery" : "⏱️ 20 Sec Delivery";
+      document.getElementById("profName").innerHTML = USER_NAME + (isVip ? " ☑️" : "");
+      document.getElementById("speedBadgeText").innerText = isVip ? "• ⚡ Instant VIP Delivery" : "• 20 Sec Delivery";
 
       if (isVip) {
         document.getElementById("limitText").innerHTML = 'Daily Limit: <b style="color:#059669;">♾️ Unlimited (VIP ☑️)</b>';
@@ -471,7 +381,6 @@
       } else {
         document.getElementById("limitText").innerText = "Daily Limit: ₹" + todaySpent + " / ₹1,000 Used";
       }
-
       renderPacks();
     });
 
@@ -551,7 +460,7 @@
       document.getElementById("checkoutModal").style.display = "flex";
     }
 
-    function submitOrder() {
+          function submitOrder() {
       const utr = document.getElementById("utrInput").value.trim();
       if (utr.length < 10) {
         alert("Please enter a valid 12-digit UPI UTR / Reference number!");
@@ -586,7 +495,7 @@
         isVipOrder: isVip,
         packAmount: selectedPack.amount,
         discountApplied: calculatedDiscount,
-                coinsUsed: coinsToDeduct,
+        coinsUsed: coinsToDeduct,
         paidAmount: finalPrice,
         cashbackCoins: selectedPack.cashback,
         utr: utr,
@@ -729,7 +638,7 @@
     }
 
     const rewards = new Array(5, 10, 5, 50, 15, 20);
-    const colors = new Array("#e11d48", "#f59e0b", "#10b981", "#8b5cf6", "#3b82f6", "#ec4899");
+          const colors = new Array("#e11d48", "#f59e0b", "#10b981", "#8b5cf6", "#3b82f6", "#ec4899");
     let currentRotation = 0;
 
     function drawWheel() {
@@ -768,7 +677,7 @@
         db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + wonCoins; });
         alert("🎉 You won " + wonCoins + " Coins!");
         btn.disabled = false;
-                  closeModal("wheelModal");
+        closeModal("wheelModal");
       }, 3100);
     }
 
@@ -846,5 +755,3 @@
   </script>
 </body>
 </html>
-
-  
