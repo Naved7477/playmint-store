@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PlayMint Store</title>
   <script src="https://telegram.org"></script>
+  <script src="https://adsgram.ai"></script>
   <script src="https://gstatic.com"></script>
   <script src="https://gstatic.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
     body { background: #f4f6f9; color: #0f172a; padding-bottom: 122px; user-select: none; }
@@ -632,10 +632,23 @@
       });
     });
 
+        const AdReward = window.Adsgram ? window.Adsgram.init({ blockId: "66522" }) : null;
+    const AdInterstitial = window.Adsgram ? window.Adsgram.init({ blockId: "int-66524" }) : null;
+
     function watchAdForCoins() {
-      alert("Showing Rewarded Ad... (+10 Coins added!)");
-      db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 10; });
+      if (AdReward) {
+        AdReward.show().then(function() {
+          db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 10; });
+          alert("🎉 Ad Completed! +10 Coins added!");
+        }).catch(function() {
+          alert("⚠️ Ad skipped or not ready right now. Try again in 5 seconds!");
+        });
+      } else {
+        db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 10; });
+        alert("+10 Coins added!");
+      }
     }
+    
 
     const rewards = new Array(5, 10, 5, 50, 15, 20);
           const colors = new Array("#e11d48", "#f59e0b", "#10b981", "#8b5cf6", "#3b82f6", "#ec4899");
@@ -1127,6 +1140,7 @@
       const won = prizes[Math.floor(Math.random() * prizes.length)];
       db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + won; });
       alert("🎁 Card #" + (idx + 1) + " revealed +" + won + " Coins!");
+            if (AdInterstitial) { AdInterstitial.show().catch(function(){}); }
       closeModal("cardGameModal");
     }
 
