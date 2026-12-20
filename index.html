@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PlayMint Store</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://telegram.org"></script>
+  <script src="https://adsgram.ai"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
     body { background: #f4f6f9; color: #0f172a; padding-bottom: 122px; user-select: none; }
@@ -72,7 +73,7 @@
     .bottom-nav { position: fixed; bottom: 52px; left: 0; right: 0; height: 58px; background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 50; }
     .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #64748b; cursor: pointer; gap: 2px; }
     .nav-item.active { color: #e11d48; }
-    .ad-banner { position: fixed; bottom: 0; left: 0; right: 0; height: 52px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #64748b; z-index: 50; }
+        .ad-banner { position: fixed; bottom: 0; left: 0; right: 0; height: 52px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #64748b; z-index: 50; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -114,7 +115,7 @@
       </div>
     </div>
 
-    <div class="mid-banner-ad">📢 Sponsored Banner Ad Space (Adsgram / Monetag)</div>
+    <div class="mid-banner-ad">📢 Sponsored Banner Ad Space (Adsgram)</div>
 
     <div class="limit-bar">
       <span id="limitText">Daily Limit: ₹0 / ₹1,000 Used</span>
@@ -122,24 +123,24 @@
     </div>
 
     <div class="packs-grid" id="packsContainer"></div>
+
     <div style="text-align:center; margin-top:18px; padding:12px; font-size:11px; color:#64748b; line-height:1.7; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px;">
-  <div style="font-weight:800; color:#0f172a;">PlayMint Store • Operated by SHAIKH NOORMOHAMMAD MOHAMMADISMAIL</div>
-  <div style="margin-top:4px;">
-    <a href="policies.html" style="color:#e11d48; font-weight:700; text-decoration:none;">Terms & Conditions</a> • 
-    <a href="policies.html" style="color:#e11d48; font-weight:700; text-decoration:none;">Privacy Policy</a> • 
-    <a href="policies.html" style="color:#e11d48; font-weight:700; text-decoration:none;">Refund & Contact Us</a>
-  </div>
+      <div style="font-weight:800; color:#0f172a;">PlayMint Store • Operated by SHAIKH NOORMOHAMMAD MOHAMMADISMAIL</div>
+      <div style="margin-top:4px;">
+        <a href="policies.html" style="color:#e11d48; font-weight:700; text-decoration:none;">Terms & Conditions</a> • 
+        <a href="policies.html" style="color:#e11d48; font-weight:700; text-decoration:none;">Privacy Policy</a> • 
+        <a href="policies.html" style="color:#e11d48; font-weight:700; text-decoration:none;">Refund & Contact Us</a>
+      </div>
     </div>
-    
   </div>
 
-  <!-- TAB 2: EARN (3 MINI-GAMES + WATCH AD) -->
+  <!-- TAB 2: EARN (3 MINI-GAMES + ADSGRAM VIDEO AD) -->
   <div class="container hidden" id="tabEarn">
     <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">🎮 Play & Earn Coins (Boost Rank)</h3>
     <div class="game-card">
       <div>
         <div style="font-size:14px; font-weight:800;">📺 Watch Rewarded Ad</div>
-        <div style="font-size:11px; color:#64748b;">Watch short ad & earn +10 Coins</div>
+        <div style="font-size:11px; color:#64748b;">Watch video ad & earn +10 Coins</div>
       </div>
       <button class="game-btn" onclick="watchAdForCoins()">+10 🪙</button>
     </div>
@@ -235,7 +236,7 @@
       <div class="modal-body">
         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:12px;">
           <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span>Item Price:</span> <strong id="mOrigPrice">₹10</strong></div>
-          <div style="display:flex; justify-content:space-between; font-size:13px; color:#059669; margin-bottom:4px;"><span>Coin Discount:</span> <strong id="mDiscount">-₹0 (0 Coins)</strong></div>
+                    <div style="display:flex; justify-content:space-between; font-size:13px; color:#059669; margin-bottom:4px;"><span>Coin Discount:</span> <strong id="mDiscount">-₹0 (0 Coins)</strong></div>
           <div style="display:flex; justify-content:space-between; font-size:12px; color:#64748b; margin-bottom:8px;"><span>Bonus / Benefit:</span> <strong id="mCashback">+15 Coins</strong></div>
           <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; border-top:1px dashed #cbd5e1; padding-top:8px;"><span>Payable via UPI:</span> <span style="color:#e11d48;" id="mFinalPrice">₹10</span></div>
         </div>
@@ -243,7 +244,7 @@
           <img id="upiQrImg" src="" alt="UPI QR" style="width:155px; height:155px; border:1px solid #e2e8f0; border-radius:12px; padding:6px;" />
           <div style="font-size:12px; margin-top:6px; color:#475569;">UPI ID: <strong id="upiIdText">dostkaupi@kotak</strong> <button onclick="copyText(CONFIG.UPI_ID)" style="margin-left:6px; padding:2px 8px; font-size:11px; border-radius:5px; border:1px solid #cbd5e1; background:#fff;">Copy</button></div>
         </div>
-                <label style="font-size:12px; font-weight:700; color:#334155;">Enter 12-Digit UPI UTR / Ref No.</label>
+        <label style="font-size:12px; font-weight:700; color:#334155;">Enter 12-Digit UPI UTR / Ref No.</label>
         <input type="text" id="utrInput" class="input-field" placeholder="e.g. 434918274019" maxlength="16" />
         <button class="btn-primary" onclick="submitOrder()">Verify & Complete</button>
       </div>
@@ -260,10 +261,7 @@
       <div class="modal-head"><span>🎡 Lucky Spin Wheel</span><span style="cursor:pointer;" onclick="closeModal('wheelModal')">✕</span></div>
       <div class="modal-body" style="text-align:center;">
         <p style="font-size:12px; color:#64748b; margin-bottom:8px;">Win up to 50 Rare Coins!</p>
-        <div class="wheel-container">
-          <div class="wheel-pointer"></div>
-          <canvas id="wheelCanvas" width="190" height="190"></canvas>
-        </div>
+        <div class="wheel-container"><div class="wheel-pointer"></div><canvas id="wheelCanvas" width="190" height="190"></canvas></div>
         <button class="btn-primary" id="spinBtn" onclick="spinWheel()">▶ Watch Ad & Spin</button>
       </div>
     </div>
@@ -301,9 +299,10 @@
     <div class="nav-item" id="navProfile" onclick="switchTab('profile')"><span style="font-size:17px;">👤</span><span>Profile</span></div>
   </div>
 
-  <div class="ad-banner">📢 Bottom Banner Ad Space (Adsgram / Monetag)</div>
-  <script>
-        const CONFIG = {
+  <div class="ad-banner">📢 Bottom Banner Ad Space (Adsgram)</div>
+    <script>
+    const H = "https://";
+    const CONFIG = {
       APP_TITLE: "PLAYMINT STORE",
       RECEIPT_STORE_NAME: "PLAYMINT DIGITAL STORE",
       SIGNATURE_NAME: "Shaikh",
@@ -317,7 +316,7 @@
     const firebaseConfig = {
       apiKey: "AIzaSyDwq4285eWP55EKibckwUVMT3QvFurWycA",
       authDomain: "https://firebaseapp.com",
-      databaseURL: "https://firebasedatabase.app",
+      databaseURL: H + "playmint-store-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "playmint-store",
       storageBucket: "playmint-store.firebasestorage.app",
       messagingSenderId: "377520539730",
@@ -446,7 +445,7 @@
       document.getElementById("mFinalPrice").innerText = "₹" + finalPrice;
 
       const upiUrl = "upi://pay?pa=" + CONFIG.UPI_ID + "&pn=" + encodeURIComponent(CONFIG.APP_TITLE) + "&am=" + finalPrice + "&cu=INR";
-      document.getElementById("upiQrImg").src = "https://qrserver.com" + encodeURIComponent(upiUrl);
+      document.getElementById("upiQrImg").src = H + "https://qrserver.com" + encodeURIComponent(upiUrl);
       document.getElementById("utrInput").value = "";
       document.getElementById("checkoutModal").style.display = "flex";
     }
@@ -464,22 +463,22 @@
       document.getElementById("mFinalPrice").innerText = "₹" + price;
 
       const upiUrl = "upi://pay?pa=" + CONFIG.UPI_ID + "&pn=" + encodeURIComponent(CONFIG.APP_TITLE) + "&am=" + price + "&cu=INR";
-      document.getElementById("upiQrImg").src = "https://qrserver.com" + encodeURIComponent(upiUrl);
+      document.getElementById("upiQrImg").src = H + "https://qrserver.com" + encodeURIComponent(upiUrl);
       document.getElementById("utrInput").value = "";
       document.getElementById("checkoutModal").style.display = "flex";
     }
- 
           function submitOrder() {
       const utr = document.getElementById("utrInput").value.trim();
       if (utr.length < 10) {
         alert("Please enter a valid 12-digit UPI UTR / Reference number!");
         return;
       }
-                  if (checkoutMode === "vip") {
+
+      if (checkoutMode === "vip") {
         const expiry = Date.now() + (selectedVip.days * 24 * 60 * 60 * 1000);
         db.ref("users/" + USER_ID).update({ isVip: true, vipExpiry: expiry, vipUtr: utr });
         const vipMsg = "👑 NEW VIP UPGRADE!\n👤 User: " + USER_NAME + " (" + USER_ID + ")\n💎 Plan: " + selectedVip.days + " Days (₹" + selectedVip.price + ")\n🔢 UTR: " + utr;
-        fetch("https://telegram.org" + CONFIG.BOT_TOKEN + "/sendMessage?chat_id=" + CONFIG.ADMIN_CHAT_ID + "&text=" + encodeURIComponent(vipMsg));
+        fetch(H + "api.telegram.org/bot" + CONFIG.BOT_TOKEN + "/sendMessage?chat_id=" + CONFIG.ADMIN_CHAT_ID + "&text=" + encodeURIComponent(vipMsg));
         closeModal("checkoutModal");
         alert("🎉 VIP Activated! Blue Tick ☑️ & Unlimited Buy unlocked instantly!");
         return;
@@ -517,7 +516,7 @@
 
       const prefix = isVip ? "👑 VIP PRIORITY ORDER" : "🚨 NEW ORDER";
       const alertMsg = prefix + " #" + orderId + "!\n👤 User: " + USER_NAME + "\n💰 Pack: ₹" + selectedPack.amount + " (Paid: ₹" + finalPrice + ")\n🔢 UTR: " + utr;
-      fetch("https://telegram.org" + CONFIG.BOT_TOKEN + "/sendMessage?chat_id=" + CONFIG.ADMIN_CHAT_ID + "&text=" + encodeURIComponent(alertMsg));
+      fetch(H + "api.telegram.org/bot" + CONFIG.BOT_TOKEN + "/sendMessage?chat_id=" + CONFIG.ADMIN_CHAT_ID + "&text=" + encodeURIComponent(alertMsg));
 
       closeModal("checkoutModal");
       switchTab("orders");
@@ -526,425 +525,7 @@
 
     db.ref("orders").orderByChild("userId").equalTo(USER_ID).on("value", function(snap) {
       const list = document.getElementById("ordersList");
-      allUserOrders = {};
-      if (!snap.exists()) {
-        document.getElementById("billCount").innerText = "0";
-        list.innerHTML = '<p style="text-align:center; color:#94a3b8; padding:40px 0;">No orders yet</p>';
-        return;
-      }
-
-      const orders = new Array();
-      snap.forEach(function(child) {
-        const val = child.val();
-        allUserOrders[val.orderId] = val;
-        orders.push(val);
-      });
-      orders.reverse();
-      document.getElementById("billCount").innerText = orders.length;
-
-      list.innerHTML = "";
-      orders.forEach(function(ord) {
-        const d = new Date(ord.createdAt);
-        const dateTime = d.toLocaleDateString('en-GB') + ", " + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-        const isDelivered = ord.status === "delivered";
-
-        list.innerHTML +=
-          '<div class="single-order-row" onclick="openThermalBill(\'' + ord.orderId + '\')">' +
-            '<div style="font-size:12px; font-weight:700;">▶ ₹' + ord.packAmount + ' <span style="color:#64748b; font-weight:600;">• ' + dateTime + '</span></div>' +
-            '<div style="display:flex; align-items:center; gap:6px;">' +
-              '<span style="font-size:13px; font-weight:800;">₹' + ord.paidAmount + '</span>' +
-              '<span class="mini-badge ' + (isDelivered ? 'badge-paid' : 'badge-pend') + '">' + (isDelivered ? 'Paid' : 'Pending') + '</span>' +
-              '<span style="color:#94a3b8; font-weight:800;">›</span>' +
-            '</div>' +
-          '</div>';
-      });
-    });
-
-    function openThermalBill(orderId) {
-      const ord = allUserOrders[orderId];
-      if (!ord) return;
-      const d = new Date(ord.createdAt);
-      const dateStr = d.toLocaleDateString('en-GB');
-      const timeStr = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-      const isDelivered = ord.status === "delivered";
-
-      if (!isDelivered) {
-        document.getElementById("billModalContent").innerHTML =
-          '<div style="background:linear-gradient(160deg,#4c1d95,#6d28d9,#3b82f6); border-radius:22px; padding:20px 14px 16px; max-width:340px; margin:0 auto; color:#fff;">' +
-            '<div style="text-align:center; margin-bottom:14px;">' +
-              '<div style="font-size:19px; font-weight:800; line-height:1.25;">Order Submitted!<br>Under Verification</div>' +
-              '<div style="font-size:11px; color:#e0e7ff; margin-top:4px;">' + (isVip ? '⚡ VIP Priority Instant Delivery!' : '⏱️ Delivery in 20 Sec – 2 Mins!') + '</div>' +
-            '</div>' +
-            '<div style="background:#ffffff; color:#0f172a; border-radius:16px; padding:16px; text-align:center;">' +
-              '<div style="font-size:28px; font-weight:800;">🪙 ₹' + ord.packAmount + '</div>' +
-              '<div style="font-size:11px; color:#64748b; font-weight:700;">Google Play Gift Code • #' + ord.orderId + '</div>' +
-              '<div style="background:linear-gradient(90deg,#06b6d4,#3b82f6,#ec4899); color:#fff; font-weight:800; font-size:12px; padding:6px; border-radius:6px; margin:10px 0;">' +
-                'Paid ₹' + ord.paidAmount + ' • Saved ₹' + ord.discountApplied +
-              '</div>' +
-              '<div style="background:#f8fafc; border-radius:10px; padding:10px; font-size:12px; text-align:left; line-height:1.7;">' +
-                '<div style="display:flex; justify-content:space-between;"><span>Date & Time:</span> <b>' + dateStr + ', ' + timeStr + '</b></div>' +
-                '<div style="display:flex; justify-content:space-between;"><span>UPI UTR Ref:</span> <b>' + ord.utr + '</b></div>' +
-          
-'<div style="display:flex; justify-content:space-between; color:#059669;"><span>Bonus Reward:</span> <b>+' + ord.cashbackCoins + ' Coins</b></div>' +
-              '</div>' +
-            '</div>' +
-          '</div>';
-      } else {
-        document.getElementById("billModalContent").innerHTML =
-          '<div class="dmart-bill-wrap">' +
-            '<div class="dmart-teeth-top"></div>' +
-            '<div class="dmart-paper">' +
-              '<div class="dmart-head">' +
-                '<div class="dmart-store">' + CONFIG.RECEIPT_STORE_NAME + '</div>' +
-                '<div class="dmart-sub">INSTANT VOUCHER TERMINAL • INDIA</div>' +
-                '<div class="dmart-sub" style="font-weight:700; margin-top:2px;">VERIFIED DIGITAL RECEIPT</div>' +
-              '</div>' +
-              '<div class="dmart-meta">' +
-                '<div><b>BILL NO:</b> ' + ord.orderId + ' &nbsp; <span>' + timeStr + ' hrs</span></div>' +
-                '<div><b>DATE:</b> ' + dateStr + ' &nbsp;&nbsp; <b>UTR:</b> ' + ord.utr + '</div>' +
-              '</div>' +
-              '<div class="dmart-table-head"><span>ITEM DESCRIPTION</span><span>AMOUNT</span></div>' +
-              '<div class="dmart-item-row"><span>1x Google Play ₹' + ord.packAmount + '</span><span>₹' + ord.packAmount + '.00</span></div>' +
-              '<div class="dmart-item-row" style="color:#047857;"><span>Coin Disc (' + ord.coinsUsed + ' pts)</span><span>-₹' + ord.discountApplied + '.00</span></div>' +
-              '<div class="dmart-item-row" style="color:#4b5563;"><span>Cashback Credited</span><span>+' + ord.cashbackCoins + ' pts</span></div>' +
-              '<div class="dmart-total-box"><span style="font-size:14px; font-weight:700;">PAID VIA UPI</span><span style="font-size:17px; font-weight:700;">₹' + ord.paidAmount + '.00</span></div>' +
-              '<div class="dmart-code-box">' +
-                '<div style="font-size:10px; font-weight:700;">16-DIGIT REDEEM CODE</div>' +
-                '<div class="dmart-code-num">' + ord.redeemCode + '</div>' +
-                '<button class="dmart-copy-btn" onclick="copyText(\'' + ord.redeemCode + '\')">📋 Copy Code</button>' +
-              '</div>' +
-              '<div class="dmart-footer">' +
-                '<div style="font-size:10px; color:#374151; line-height:1.45;"><b>THANK YOU FOR SHOPPING!</b><br>VERIFIED DIGITAL RECEIPT</div>' +
-                '<div style="text-align:right;"><div class="dmart-sign-text">' + CONFIG.SIGNATURE_NAME + '</div><div class="dmart-sign-label">Auth. Signatory</div></div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="dmart-teeth-bottom"></div>' +
-          '</div>';
-      }
-      document.getElementById("billModal").style.display = "flex";
-    }
-
-    db.ref("users").orderByChild("coins").limitToLast(10).on("value", function(snap) {
-      const box = document.getElementById("leaderboardList");
-      const arr = new Array();
-      snap.forEach(function(c) { arr.push(c.val()); });
-      arr.reverse();
-      box.innerHTML = "";
-      arr.forEach(function(u, idx) {
-        const badge = idx === 0 ? "🥇" : (idx === 1 ? "🥈" : (idx === 2 ? "🥉" : "#" + (idx + 1)));
-        const tick = (u.isVip && (!u.vipExpiry || u.vipExpiry > Date.now())) ? " ☑️" : "";
-        box.innerHTML +=
-          '<div class="lb-row">' +
-            '<span>' + badge + ' ' + (u.name || "Player") + tick + '</span>' +
-            '<span style="color:#e11d48;">🪙 ' + (u.coins || 0) + '</span>' +
-          '</div>';
-      });
-    });
-
-        const AdReward = window.Adsgram ? window.Adsgram.init({ blockId: "66522" }) : null;
-    const AdInterstitial = window.Adsgram ? window.Adsgram.init({ blockId: "int-66524" }) : null;
-
-    function watchAdForCoins() {
-      if (AdReward) {
-        AdReward.show().then(function() {
-          db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 10; });
-          alert("🎉 Ad Completed! +10 Coins added!");
-        }).catch(function() {
-          alert("⚠️ Ad skipped or not ready right now. Try again in 5 seconds!");
-        });
-      } else {
-        db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 10; });
-        alert("+10 Coins added!");
-      }
-    }
-    
-
-    const rewards = new Array(5, 10, 5, 50, 15, 20);
-          const colors = new Array("#e11d48", "#f59e0b", "#10b981", "#8b5cf6", "#3b82f6", "#ec4899");
-    let currentRotation = 0;
-
-    function drawWheel() {
-      const canvas = document.getElementById("wheelCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const arc = (2 * Math.PI) / rewards.length;
-      for (let i = 0; i < rewards.length; i++) {
-        ctx.beginPath();
-        ctx.fillStyle = colors[i];
-        ctx.moveTo(95, 95);
-        ctx.arc(95, 95, 90, i * arc, (i + 1) * arc);
-        ctx.fill();
-        ctx.save();
-        ctx.translate(95, 95);
-        ctx.rotate(i * arc + arc / 2);
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 13px sans-serif";
-        ctx.fillText(rewards[i] + " 🪙", 40, 5);
-        ctx.restore();
-      }
-    }
-    drawWheel();
-
-    function openWheelModal() { document.getElementById("wheelModal").style.display = "flex"; }
-
-    function spinWheel() {
-      const btn = document.getElementById("spinBtn");
-      btn.disabled = true;
-      const rand = Math.random() * 100;
-      let winIndex = rand < 35 ? 0 : (rand < 60 ? 1 : (rand < 82 ? 2 : (rand < 87 ? 3 : (rand < 95 ? 4 : 5))));
-      const wonCoins = rewards[winIndex];
-      currentRotation += 1440 + (360 - (winIndex * 60 + 30)) - 90;
-      document.getElementById("wheelCanvas").style.transform = "rotate(" + currentRotation + "deg)";
-      setTimeout(function() {
-        db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + wonCoins; });
-        alert("🎉 You won " + wonCoins + " Coins!");
-        btn.disabled = false;
-        closeModal("wheelModal");
-      }, 3100);
-    }
-
-    let tapCount = 0;
-    let tapTimer = null;
-    let tapTimeLeft = 10;
-
-    function openTapGame() {
-      tapCount = 0;
-      tapTimeLeft = 10;
-      clearInterval(tapTimer);
-      tapTimer = null;
-      document.getElementById("tapScoreDisplay").innerText = "0 / 30 Taps (10s)";
-      document.getElementById("tapGameModal").style.display = "flex";
-    }
-
-    function registerTap() {
-      if (!tapTimer) {
-        tapTimer = setInterval(function() {
-  <script>
-    const CONFIG = {
-      APP_TITLE: "PLAYMINT STORE",
-      RECEIPT_STORE_NAME: "PLAYMINT DIGITAL STORE",
-      SIGNATURE_NAME: "Shaikh",
-      BOT_USERNAME: "PlayMintShopBot",
-      UPI_ID: "dostkaupi@kotak",
-      BOT_TOKEN: "APNA_BOT_TOKEN_YAHAN_DALEN",
-      ADMIN_CHAT_ID: "8219259239",
-      COINS_PER_RUPEE: 100
-    };
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDwq4285eWP55EKibckwUVMT3QvFurWycA",
-      authDomain: "https://firebaseapp.com",
-      databaseURL: "https://firebasedatabase.app",
-      projectId: "playmint-store",
-      storageBucket: "playmint-store.firebasestorage.app",
-      messagingSenderId: "377520539730",
-      appId: "1:377520539730:web:8b77ac64cc98265e2e778b"
-    };
-
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
-
-    const PACKS = [
-      { id: "gp10",  amount: 10,  freeCap: 3,  vipCap: 5,  cashback: 15 },
-      { id: "gp30",  amount: 30,  freeCap: 5,  vipCap: 10, cashback: 40 },
-      { id: "gp50",  amount: 50,  freeCap: 8,  vipCap: 15, cashback: 75 },
-      { id: "gp100", amount: 100, freeCap: 15, vipCap: 25, cashback: 150 },
-      { id: "gp799", amount: 799, freeCap: 30, vipCap: 50, cashback: 500 }
-    ];
-
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) { tg.ready(); tg.expand(); }
-
-    const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
-    const USER_ID = tgUser ? String(tgUser.id) : "guest_test_user";
-    const USER_NAME = tgUser ? (tgUser.first_name + (tgUser.username ? " (@" + tgUser.username + ")" : "")) : "Naved";
-    const START_PARAM = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null;
-
-    document.getElementById("upiIdText").innerText = CONFIG.UPI_ID;
-    document.getElementById("profAvatar").innerText = USER_NAME.charAt(0).toUpperCase();
-    document.getElementById("profName").innerText = USER_NAME;
-    document.getElementById("profId").innerText = USER_ID;
-
-    let userCoins = 0;
-    let isVip = false;
-    let todaySpent = 0;
-    let checkoutMode = "pack";
-    let selectedPack = null;
-    let selectedVip = null;
-    let calculatedDiscount = 0;
-    let coinsToDeduct = 0;
-    let allUserOrders = {};
-    const todayKey = new Date().toISOString().slice(0, 10);
-
-    function renderPacks() {
-      const container = document.getElementById("packsContainer");
-      if (!container) return;
-      container.innerHTML = "";
-      PACKS.forEach(function(pack) {
-        const cap = isVip ? pack.vipCap : pack.freeCap;
-        const affordable = Math.floor(userCoins / CONFIG.COINS_PER_RUPEE);
-        const disc = Math.min(cap, affordable);
-        const finalPrice = pack.amount - disc;
-
-        container.innerHTML +=
-          '<div class="pack-card" onclick="openPackCheckout(\'' + pack.id + '\')">' +
-            '<div class="gplay-icon">' +
-              '<svg width="24" height="24" viewBox="0 0 24 24">' +
-                '<path fill="#4285F4" d="M3 2.5v19l10.5-9.5L3 2.5z"/>' +
-                '<path fill="#34A853" d="M3 2.5l10.5 9.5 3.5-3.5L5.2 1.8C4.1 1.2 3 1.7 3 2.5z"/>' +
-                '<path fill="#FBBC05" d="M17 8.5l-3.5 3.5 3.5 3.5 4.2-2.4c1.1-.6 1.1-1.6 0-2.2L17 8.5z"/>' +
-                '<path fill="#EA4335" d="M3 21.5c0 .8 1.1 1.3 2.2.7L17 15.5l-3.5-3.5L3 21.5z"/>' +
-              '</svg>' +
-            '</div>' +
-            '<div class="pack-title">₹' + pack.amount + ' Google Play</div>' +
-            '<div class="pack-sub">' + (isVip ? 'VIP Cap: ₹' + cap + ' Off' : 'Max Cap: ₹' + cap + ' Off') + '</div>' +
-            '<div class="pack-price-tag">' +
-              (disc > 0 ? '<span style="text-decoration:line-through;color:#94a3b8;font-size:11px;">₹' + pack.amount + '</span> ' : '') +
-              'Pay ₹' + finalPrice +
-            '</div>' +
-            '<div class="cashback-tag">+' + pack.cashback + ' coins cashback</div>' +
-          '</div>';
-      });
-    }
-    renderPacks();
-
-    db.ref("users/" + USER_ID).on("value", function(snap) {
-      if (!snap.exists()) {
-        db.ref("users/" + USER_ID).set({
-          name: USER_NAME, coins: 0, isVip: false, vipExpiry: 0,
-          dailySpentDate: todayKey, dailySpent: 0, joinedAt: Date.now()
-        });
-        if (START_PARAM && START_PARAM !== USER_ID) {
-          db.ref("users/" + START_PARAM + "/coins").transaction(function(c) { return (c || 0) + 25; });
-        }
-        return;
-      }
-
-      const data = snap.val();
-      userCoins = data.coins || 0;
-      isVip = Boolean(data.isVip && (!data.vipExpiry || data.vipExpiry > Date.now()));
-      todaySpent = (data.dailySpentDate === todayKey) ? (data.dailySpent || 0) : 0;
-
-      document.getElementById("topCoinBalance").innerText = userCoins;
-      document.getElementById("topVipBadge").innerText = isVip ? "☑️ VIP" : "";
-      document.getElementById("profName").innerHTML = USER_NAME + (isVip ? " ☑️" : "");
-      document.getElementById("speedBadgeText").innerText = isVip ? "• ⚡ Instant VIP Delivery" : "• 20 Sec Delivery";
-
-      if (isVip) {
-        document.getElementById("limitText").innerHTML = 'Daily Limit: <b style="color:#059669;">♾️ Unlimited (VIP ☑️)</b>';
-        document.getElementById("vipUpgradeBox").innerHTML =
-          '<div style="margin-top:10px; background:rgba(255,255,255,0.2); padding:8px 12px; border-radius:12px; font-size:12px; font-weight:800;">' +
-            '☑️ VIP ACTIVE • Unlimited Buy + 2X Discount Unlocked!' +
-          '</div>';
-      } else {
-        document.getElementById("limitText").innerText = "Daily Limit: ₹" + todaySpent + " / ₹1,000 Used";
-      }
-      renderPacks();
-    });
-
-    function openPackCheckout(packId) {
-      selectedPack = PACKS.find(function(p) { return p.id === packId; });
-      if (!isVip && (todaySpent + selectedPack.amount > 1000)) {
-        alert("⚠️ Free Account Daily Limit is ₹1,000! Upgrade to VIP ☑️ in Profile for Unlimited buying.");
-        switchTab("profile");
-        return;
-      }
-      checkoutMode = "pack";
-      const cap = isVip ? selectedPack.vipCap : selectedPack.freeCap;
-      const affordable = Math.floor(userCoins / CONFIG.COINS_PER_RUPEE);
-      calculatedDiscount = Math.min(cap, affordable);
-      coinsToDeduct = calculatedDiscount * CONFIG.COINS_PER_RUPEE;
-      const finalPrice = selectedPack.amount - calculatedDiscount;
-
-      document.getElementById("modalTitle").innerText = "₹" + selectedPack.amount + " Google Play Code";
-      document.getElementById("mOrigPrice").innerText = "₹" + selectedPack.amount;
-      document.getElementById("mDiscount").innerText = "-₹" + calculatedDiscount + " (" + coinsToDeduct + " Coins)";
-      document.getElementById("mCashback").innerText = "+" + selectedPack.cashback + " Coins";
-      document.getElementById("mFinalPrice").innerText = "₹" + finalPrice;
-
-      const upiUrl = "upi://pay?pa=" + CONFIG.UPI_ID + "&pn=" + encodeURIComponent(CONFIG.APP_TITLE) + "&am=" + finalPrice + "&cu=INR";
-      document.getElementById("upiQrImg").src = "https://qrserver.com" + encodeURIComponent(upiUrl);
-      document.getElementById("utrInput").value = "";
-      document.getElementById("checkoutModal").style.display = "flex";
-    }
-
-    function openVipCheckout(days, price) {
-      checkoutMode = "vip";
-      selectedVip = { days: days, price: price };
-      calculatedDiscount = 0;
-      coinsToDeduct = 0;
-
-      document.getElementById("modalTitle").innerText = "👑 " + days + "-Day VIP Membership";
-      document.getElementById("mOrigPrice").innerText = "₹" + price;
-      document.getElementById("mDiscount").innerText = "Auto Blue Tick ☑️";
-      document.getElementById("mCashback").innerText = "Unlimited Buy + 2X Off";
-      document.getElementById("mFinalPrice").innerText = "₹" + price;
-
-      const upiUrl = "upi://pay?pa=" + CONFIG.UPI_ID + "&pn=" + encodeURIComponent(CONFIG.APP_TITLE) + "&am=" + price + "&cu=INR";
-      document.getElementById("upiQrImg").src = "https://qrserver.com" + encodeURIComponent(upiUrl);
-      document.getElementById("utrInput").value = "";
-      document.getElementById("checkoutModal").style.display = "flex";
-    }
-
-    function submitOrder() {
-      const utr = document.getElementById("utrInput").value.trim();
-      if (utr.length < 10) {
-        alert("Please enter a valid 12-digit UPI UTR / Reference number!");
-        return;
-      }
-
-      if (checkoutMode === "vip") {
-        const expiry = Date.now() + (selectedVip.days * 24 * 60 * 60 * 1000);
-        db.ref("users/" + USER_ID).update({ isVip: true, vipExpiry: expiry, vipUtr: utr });
-        const vipMsg = "👑 NEW VIP UPGRADE!\n👤 User: " + USER_NAME + " (" + USER_ID + ")\n💎 Plan: " + selectedVip.days + " Days (₹" + selectedVip.price + ")\n🔢 UTR: " + utr;
-        fetch("https://telegram.org" + CONFIG.BOT_TOKEN + "/sendMessage?chat_id=" + CONFIG.ADMIN_CHAT_ID + "&text=" + encodeURIComponent(vipMsg));
-        closeModal("checkoutModal");
-        alert("🎉 VIP Activated! Blue Tick ☑️ & Unlimited Buy unlocked instantly!");
-        return;
-      }
-
-      const finalPrice = selectedPack.amount - calculatedDiscount;
-      const orderId = "PLM" + Math.floor(100000 + Math.random() * 900000);
-
-      if (coinsToDeduct > 0) {
-        db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return Math.max(0, (c || 0) - coinsToDeduct); });
-      }
-      db.ref("users/" + USER_ID).update({
-        dailySpentDate: todayKey,
-        dailySpent: todaySpent + selectedPack.amount
-      });
-
-      const orderObj = {
-        orderId: orderId,
-        userId: USER_ID,
-        userName: USER_NAME,
-        isVipOrder: isVip,
-        packAmount: selectedPack.amount,
-        discountApplied: calculatedDiscount,
-        coinsUsed: coinsToDeduct,
-        paidAmount: finalPrice,
-        cashbackCoins: selectedPack.cashback,
-        utr: utr,
-        status: "pending",
-        redeemCode: "",
-                createdAt: Date.now()
-      };
-
-      db.ref("orders/" + orderId).set(orderObj);
-      allUserOrders[orderId] = orderObj;
-
-      const prefix = isVip ? "👑 VIP PRIORITY ORDER" : "🚨 NEW ORDER";
-      const alertMsg = prefix + " #" + orderId + "!\n👤 User: " + USER_NAME + "\n💰 Pack: ₹" + selectedPack.amount + " (Paid: ₹" + finalPrice + ")\n🔢 UTR: " + utr;
-      fetch("https://telegram.org" + CONFIG.BOT_TOKEN + "/sendMessage?chat_id=" + CONFIG.ADMIN_CHAT_ID + "&text=" + encodeURIComponent(alertMsg));
-
-      closeModal("checkoutModal");
-      switchTab("orders");
-      openThermalBill(orderId);
-    }
-
-    db.ref("orders").orderByChild("userId").equalTo(USER_ID).on("value", function(snap) {
-      const list = document.getElementById("ordersList");
-      allUserOrders = {};
+      allUserOrders = new Object();
       if (!snap.exists()) {
         document.getElementById("billCount").innerText = "0";
         list.innerHTML = '<p style="text-align:center; color:#94a3b8; padding:40px 0;">No orders yet</p>';
@@ -1058,9 +639,21 @@
       });
     });
 
+    const AdReward = window.Adsgram ? window.Adsgram.init({ blockId: "66522" }) : null;
+    const AdInterstitial = window.Adsgram ? window.Adsgram.init({ blockId: "int-66524" }) : null;
+
     function watchAdForCoins() {
-      alert("Showing Rewarded Ad... (+10 Coins added!)");
-      db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 10; });
+      if (AdReward) {
+        AdReward.show().then(function() {
+                    db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 10; });
+          alert("🎉 Ad Completed! +10 Coins added!");
+        }).catch(function() {
+          alert("⚠️ Ad not ready right now. Try again in a few seconds!");
+        });
+      } else {
+        db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 10; });
+        alert("+10 Coins added!");
+      }
     }
 
     const rewards = new Array(5, 10, 5, 50, 15, 20);
@@ -1102,6 +695,7 @@
       setTimeout(function() {
         db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + wonCoins; });
         alert("🎉 You won " + wonCoins + " Coins!");
+        if (AdInterstitial) { AdInterstitial.show().catch(function(){}); }
         btn.disabled = false;
         closeModal("wheelModal");
       }, 3100);
@@ -1114,7 +708,7 @@
     function openTapGame() {
       tapCount = 0;
       tapTimeLeft = 10;
-            clearInterval(tapTimer);
+      clearInterval(tapTimer);
       tapTimer = null;
       document.getElementById("tapScoreDisplay").innerText = "0 / 30 Taps (10s)";
       document.getElementById("tapGameModal").style.display = "flex";
@@ -1134,6 +728,7 @@
             } else {
               alert("⏱️ Time up! You got " + tapCount + " taps (need 30). Try again!");
             }
+            if (AdInterstitial) { AdInterstitial.show().catch(function(){}); }
             closeModal("tapGameModal");
           }
         }, 1000);
@@ -1149,12 +744,12 @@
       const won = prizes[Math.floor(Math.random() * prizes.length)];
       db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + won; });
       alert("🎁 Card #" + (idx + 1) + " revealed +" + won + " Coins!");
-            if (AdInterstitial) { AdInterstitial.show().catch(function(){}); }
+      if (AdInterstitial) { AdInterstitial.show().catch(function(){}); }
       closeModal("cardGameModal");
     }
 
     function shareAndEarn() {
-      const refLink = "https://t.me" + CONFIG.BOT_USERNAME + "?startapp=" + USER_ID;
+      const refLink = H + "t.me/" + CONFIG.BOT_USERNAME + "?startapp=" + USER_ID;
       copyText(refLink);
       alert("🔗 Invite Link Copied!\nShare with friends: You get +25 Coins when they open PlayMint Store!");
     }
@@ -1182,5 +777,3 @@
   </script>
 </body>
 </html>
-        
-    
