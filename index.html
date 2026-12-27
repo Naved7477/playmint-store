@@ -96,76 +96,110 @@
 
   <!-- TAB 1: HOME -->
   <div class="container" id="tabHome">
-    <div class="banner">
+    <div class="hero-card">
       <div>
-        <h2>GOOGLE PLAY REDEEM STORE</h2>
-        <p>Coins Discount + Instant Receipt</p>
-        <div class="badge-row">
-          <span>100% GENUINE</span>
-          <span id="speedBadgeText">• 20 Sec Delivery</span>
-        </div>
+        <div style="font-size:15px; font-weight:800;">GOOGLE PLAY REDEEM STORE</div>
+        <div style="font-size:12px; color:#64748b; margin-top:2px;">Coins Discount + Instant Receipt</div>
+        <div style="font-size:11px; color:#16a34a; font-weight:700; margin-top:4px;">100% GENUINE • 20 Sec Delivery</div>
       </div>
-      <div style="width:44px; height:44px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; display:flex; align-items:center; justify-content:center;">
-        <svg width="24" height="24" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M3 2.5v19l10.5-9.5L3 2.5z"/>
-          <path fill="#34A853" d="M3 2.5l10.5 9.5 3.5-3.5L5.2 1.8C4.1 1.2 3 1.7 3 2.5z"/>
-          <path fill="#FBBC05" d="M17 8.5l-3.5 3.5 3.5 3.5 4.2-2.4c1.1-.6 1.1-1.6 0-2.2L17 8.5z"/>
-          <path fill="#EA4335" d="M3 21.5c0 .8 1.1 1.3 2.2.7L17 15.5l-3.5-3.5L3 21.5z"/>
-        </svg>
-      </div>
+      <svg width="42" height="42" viewBox="0 0 24 24"><path fill="#4285F4" d="M3 20.5v-17c0-.8.9-1.3 1.6-.8l14.8 8.5c.7.4.7 1.4 0 1.8L4.6 21.3c-.7.5-1.6 0-1.6-.8z"/><path fill="#34A853" d="M14.2 12L4.6 2.7c-.2-.2-.5-.2-.8-.1L14.2 12z"/><path fill="#FBBC05" d="M19.4 11.2L14.2 12l5.2.8c.7-.4.7-1.2 0-1.6z"/><path fill="#EA4335" d="M4.6 21.3l9.6-9.3-10.4 9.4c.3.1.6.1.8-.1z"/></svg>
     </div>
 
-        <div style="margin-bottom:14px;">
+    <div style="margin-bottom:14px;">
       <adsgram-task data-block-id="task-66882" data-debug="false" class="adsgram-banner-slot"></adsgram-task>
-        </div>
-    
-    <div class="limit-bar">
-      <span id="limitText">Daily Limit: ₹0 / ₹1,000 Used</span>
-      <span style="color:#e11d48; cursor:pointer;" onclick="switchTab('profile')">Get VIP ›</span>
     </div>
 
-    <div class="packs-grid" id="packsContainer"></div>
-
-    <div style="text-align:center; margin-top:18px; padding:12px; font-size:11px; color:#64748b; line-height:1.7; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px;">
-      <div style="font-weight:800; color:#0f172a;">PlayMint Store • Operated by SHAIKH NOORMOHAMMAD MOHAMMADISMAIL</div>
-      <div style="margin-top:4px;">
-        <a href="policies.html" style="color:#e11d48; font-weight:700; text-decoration:none;">Terms & Conditions</a> • 
-        <a href="policies.html" style="color:#e11d48; font-weight:700; text-decoration:none;">Privacy Policy</a> • 
-        <a href="policies.html" style="color:#e11d48; font-weight:700; text-decoration:none;">Refund & Contact Us</a>
+    <div class="limit-bar" style="flex-wrap:wrap; gap:6px;">
+      <span id="limitText">Daily Limit: ₹0 / ₹1,000 Used</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span onclick="switchTab('orders')" style="background:#fee2e2; color:#e11d48; padding:4px 10px; border-radius:99px; font-weight:800; cursor:pointer; font-size:11px;">🧾 My Orders (<span id="homeOrderCount">0</span>)</span>
+        <span style="color:#e11d48; font-weight:800; cursor:pointer;" onclick="switchTab('profile')">Get VIP ›</span>
       </div>
     </div>
+
+    <div class="grid" id="packsGrid"></div>
   </div>
 
-  <!-- TAB 2: EARN (3 MINI-GAMES + ADSGRAM VIDEO AD) -->
+  <!-- TAB 2: EARN & OFFERWALL GAMES -->
   <div class="container hidden" id="tabEarn">
-    <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">🎮 Play & Earn Coins (Boost Rank)</h3>
-    <div class="game-card">
+    <div style="background:linear-gradient(135deg, #6d28d9, #4f46e5); color:#fff; padding:14px; border-radius:16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
       <div>
-        <div style="font-size:14px; font-weight:800;">📺 Watch Rewarded Ad</div>
-        <div style="font-size:11px; color:#64748b;">Watch video ad & earn +10 Coins</div>
+        <div style="font-size:16px; font-weight:800;">Earn Coins 🪙</div>
+        <div style="font-size:11px; opacity:0.9; margin-top:2px;">Complete game milestones • Auto-verified rewards</div>
       </div>
-      <button class="game-btn" onclick="watchAdForCoins()">+10 🪙</button>
+      <span style="background:rgba(255,255,255,0.2); padding:5px 10px; border-radius:99px; font-size:11px; font-weight:800;">100% Genuine</span>
     </div>
-    <div class="game-card">
+
+    <div style="font-size:13px; font-weight:800; color:#0f172a; margin-bottom:8px;">🔥 High Paying Team Offers</div>
+
+    <div class="task-card" onclick="openOfferModal('block')" style="cursor:pointer; border-radius:16px; padding:12px; align-items:center;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#f59e0b,#ea580c); display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">🧱</div>
+        <div>
+          <div style="font-weight:800; font-size:14px; color:#0f172a;">Block Paisa</div>
+          <div style="font-size:11px; color:#64748b; font-weight:700; margin-top:2px;">SCORE 1,000 POINTS</div>
+          <div id="statusTag_block" style="font-size:10px; font-weight:800; color:#7c3aed; margin-top:2px;">⏱️ 30 Days • Auto Verify</div>
+        </div>
+      </div>
+      <button style="background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#fff; border:none; padding:9px 14px; border-radius:12px; font-weight:800; font-size:12px;">🪙 200</button>
+    </div>
+
+    <div class="task-card" onclick="openOfferModal('tap')" style="cursor:pointer; border-radius:16px; padding:12px; align-items:center;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#10b981,#059669); display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">🪙</div>
+        <div>
+          <div style="font-weight:800; font-size:14px; color:#0f172a;">Tap To Paisa</div>
+          <div style="font-size:11px; color:#64748b; font-weight:700; margin-top:2px;">7 DAYS REGULAR STREAK</div>
+          <div id="statusTag_tap" style="font-size:10px; font-weight:800; color:#7c3aed; margin-top:2px;">⏱️ 7 Days • Auto Verify</div>
+        </div>
+      </div>
+      <button style="background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#fff; border:none; padding:9px 14px; border-radius:12px; font-weight:800; font-size:12px;">🪙 300</button>
+    </div>
+
+    <div class="task-card" onclick="openOfferModal('color')" style="cursor:pointer; border-radius:16px; padding:12px; align-items:center;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#ec4899,#8b5cf6); display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">🧪</div>
+        <div>
+          <div style="font-weight:800; font-size:14px; color:#0f172a;">Color Sort Puzzle</div>
+          <div style="font-size:11px; color:#64748b; font-weight:700; margin-top:2px;">COMPLETE LEVEL 10 / 20 / 30</div>
+          <div id="statusTag_color" style="font-size:10px; font-weight:800; color:#7c3aed; margin-top:2px;">⏱️ Multi-Stage • Up to 600</div>
+        </div>
+      </div>
+      <button style="background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#fff; border:none; padding:9px 14px; border-radius:12px; font-weight:800; font-size:12px;">🪙 600</button>
+    </div>
+
+    <div style="font-size:13px; font-weight:800; color:#0f172a; margin:16px 0 8px;">⚡ Instant Ads & Quick Mini-Games</div>
+
+    <div class="task-card">
       <div>
-        <div style="font-size:14px; font-weight:800;">🎡 Game 1: Lucky Spin Wheel</div>
+        <div style="font-weight:800; font-size:14px;">📺 Watch Rewarded Video Ad</div>
+        <div style="font-size:11px; color:#64748b;">Watch short sponsor ad & get instant coins</div>
+      </div>
+      <button class="task-btn" onclick="watchRewardAd()">+10 🪙</button>
+    </div>
+
+    <div class="task-card">
+      <div>
+        <div style="font-weight:800; font-size:14px;">🎡 Lucky Spin Wheel</div>
         <div style="font-size:11px; color:#64748b;">Spin & win up to 50 Rare Coins!</div>
       </div>
-      <button class="game-btn" style="background:#f59e0b;" onclick="openWheelModal()">Spin</button>
+      <button class="task-btn" style="background:#f59e0b;" onclick="openGameModal('spin')">Spin</button>
     </div>
-    <div class="game-card">
+
+    <div class="task-card">
       <div>
-        <div style="font-size:14px; font-weight:800;">⚡ Game 2: 10-Sec Speed Tapper</div>
+        <div style="font-weight:800; font-size:14px;">⚡ 10-Sec Speed Tapper</div>
         <div style="font-size:11px; color:#64748b;">Tap 30+ times in 10s to win +15 Coins</div>
       </div>
-      <button class="game-btn" style="background:#10b981;" onclick="openTapGame()">Play</button>
+      <button class="task-btn" style="background:#10b981;" onclick="openGameModal('tap')">Play</button>
     </div>
-    <div class="game-card">
+
+    <div class="task-card">
       <div>
-        <div style="font-size:14px; font-weight:800;">🎁 Game 3: Mystery Flip Card</div>
+        <div style="font-weight:800; font-size:14px;">🎁 Mystery Flip Card</div>
         <div style="font-size:11px; color:#64748b;">Pick 1 of 3 cards & win +5 to +25 Coins</div>
       </div>
-      <button class="game-btn" style="background:#3b82f6;" onclick="openCardGame()">Flip</button>
+      <button class="task-btn" style="background:#3b82f6;" onclick="openGameModal('flip')">Flip</button>
     </div>
   </div>
 
@@ -176,9 +210,15 @@
       <div style="font-size:15px; font-weight:800; margin-top:4px;">🥇 ₹30 Code • 🥈 ₹10 Code • 🥉 200 Coins</div>
       <div style="font-size:10px; margin-top:4px;">Earn coins via games, ads & orders to climb!</div>
     </div>
-    <div id="leaderboardList"><p style="text-align:center; color:#94a3b8; padding:20px;">Loading top players...</p></div>
-  </div>
 
+    <div id="leaderboardList"><p style="text-align:center; color:#94a3b8; padding:20px;">Loading players...</p></div>
+
+    <div id="myRankStickyBar" style="background:#0f172a; color:#ffffff; padding:12px 14px; border-radius:14px; margin-top:12px; display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:13px; box-shadow:0 4px 12px rgba(15,23,42,0.18);">
+      <span id="myRankLeft">Stage #-- • Player</span>
+      <span id="myRankRight" style="color:#fbbf24;">🪙 0</span>
+    </div>
+  </div>
+  
   <!-- TAB 4: PROFILE + VIP PLANS + TABLE -->
   <div class="container hidden" id="tabProfile">
     <div class="profile-red-card">
@@ -231,27 +271,59 @@
     <div id="ordersList"><p style="text-align:center; color:#94a3b8; padding:40px 0;">No orders yet</p></div>
   </div>
 
-  <!-- MODALS -->
+    <!-- MODALS -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-box">
       <div class="modal-head"><span id="modalTitle">UPI Payment</span><span style="cursor:pointer;" onclick="closeModal('checkoutModal')">✕</span></div>
       <div class="modal-body">
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span>Item Price:</span> <strong id="mOrigPrice">₹10</strong></div>
-                    <div style="display:flex; justify-content:space-between; font-size:13px; color:#059669; margin-bottom:4px;"><span>Coin Discount:</span> <strong id="mDiscount">-₹0 (0 Coins)</strong></div>
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:#64748b; margin-bottom:8px;"><span>Bonus / Benefit:</span> <strong id="mCashback">+15 Coins</strong></div>
-          <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; border-top:1px dashed #cbd5e1; padding-top:8px;"><span>Payable via UPI:</span> <span style="color:#e11d48;" id="mFinalPrice">₹10</span></div>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px; margin-bottom:10px; text-align:center;">
+          <div style="font-size:12px; font-weight:800; color:#334155; margin-bottom:6px;" id="modalSub">Pay exact amount via Razorpay</div>
+          <img id="upiQrImg" src="" alt="Razorpay QR" style="width:165px; height:165px; border-radius:8px; border:1px solid #cbd5e1; display:block; margin:0 auto 8px;" />
+          <a id="rzpPayBtn" href="https://razorpay.me" target="_blank" style="display:block; background:#2563eb; color:#ffffff; text-decoration:none; padding:10px; border-radius:10px; font-weight:800; font-size:13px;">💳 Open Razorpay Pay Page</a>
         </div>
-        <div style="text-align:center; margin:10px 0;">
-          <img id="upiQrImg" src="" alt="UPI QR" style="width:155px; height:155px; border:1px solid #e2e8f0; border-radius:12px; padding:6px;" />
-          <div style="font-size:12px; margin-top:6px; color:#475569;">UPI ID: <strong id="upiIdText">dostkaupi@kotak</strong> <button onclick="copyText(CONFIG.UPI_ID)" style="margin-left:6px; padding:2px 8px; font-size:11px; border-radius:5px; border:1px solid #cbd5e1; background:#fff;">Copy</button></div>
-        </div>
-        <label style="font-size:12px; font-weight:700; color:#334155;">Enter 12-Digit UPI UTR / Ref No.</label>
-        <input type="text" id="utrInput" class="input-field" placeholder="e.g. 434918274019" maxlength="16" />
-        <button class="btn-primary" onclick="submitOrder()">Verify & Complete</button>
+                <label id="vipCoinToggleBox" style="display:none; align-items:center; justify-content:space-between; background:#fefce8; border:1px solid #fde047; padding:9px 12px; border-radius:10px; margin-bottom:10px; cursor:pointer;">
+          <span style="font-size:12px; font-weight:800; color:#854d0e;" id="vipCoinToggleLabel">🪙 Use Wallet Coins for Discount</span>
+          <input type="checkbox" id="useVipCoinsCheck" onchange="recalcVipDiscount()" style="width:18px; height:18px; accent-color:#e11d48;" />
+                </label>
+                <label style="font-size:12px; font-weight:700; color:#334155;">Payer Name (Jiske phone se pay kiya hai):</label>
+        <input type="text" id="payerNameInput" class="input-field" placeholder="e.g. Rahul Sharma" />
+        
+        <button class="btn-primary" onclick="submitOrder()">✅ Confirm Payment</button>
       </div>
     </div>
   </div>
+
+  <!-- OFFERWALL GAME DETAIL MODAL -->
+  <div class="modal-overlay" id="partnerGameModal" style="align-items:flex-end; padding:0;">
+    <div class="modal-box" style="width:100%; max-width:480px; border-radius:24px 24px 0 0; max-height:90vh; overflow-y:auto;">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div id="ofIconBox" style="width:40px; height:40px; border-radius:10px; background:#f59e0b; display:flex; align-items:center; justify-content:center; font-size:20px;">🧱</div>
+          <div>
+            <div style="font-weight:800; font-size:15px;" id="ofTitle">Block Paisa</div>
+            <div style="font-size:11px; color:#16a34a; font-weight:700;">✅ Verified Team App • Auto-Tracking</div>
+          </div>
+        </div>
+        <span style="cursor:pointer; font-size:18px;" onclick="closeModal('partnerGameModal')">✕</span>
+      </div>
+      <div class="modal-body">
+        <div id="ofHeroBanner" style="background:linear-gradient(135deg,#4f46e5,#7c3aed); border-radius:16px; padding:20px 14px; text-align:center; color:#fff; margin-bottom:12px;">
+          <div id="ofHeroEmoji" style="font-size:40px; margin-bottom:4px;">🧱</div>
+          <div id="ofHeroBigTitle" style="font-size:18px; font-weight:900;">BLOCK PAISA</div>
+          <div style="font-size:10px; opacity:0.9;">OFFICIAL TEAM EARNING MINI-APP</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <span id="ofRewardBadge" style="background:#fefce8; border:1px solid #fde047; color:#854d0e; padding:5px 10px; border-radius:8px; font-size:11px; font-weight:800;">200 Total Rewards</span>
+          <span id="ofTimeBadge" style="background:#fefce8; border:1px solid #fde047; color:#854d0e; padding:5px 10px; border-radius:8px; font-size:11px; font-weight:800;">30 Days to Complete</span>
+        </div>
+        <div style="font-size:13px; font-weight:800; margin-bottom:4px;">Instructions</div>
+        <div id="ofInstructionsList" style="font-size:12px; color:#334155; line-height:1.6; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px; margin-bottom:12px;"></div>
+        <div id="pgLiveProgressBox" style="background:#f3e8ff; border:1px solid #d8b4fe; color:#6b21a8; padding:10px; border-radius:12px; font-size:12px; font-weight:800; margin-bottom:12px;">📊 Checking live progress...</div>
+        <button id="pgMainActionBtn" onclick="handleOfferMainClick()" style="width:100%; background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#fff; border:none; padding:14px; border-radius:14px; font-weight:800; font-size:15px; cursor:pointer;">Earn 200 Coins</button>
+      </div>
+    </div>
+  </div>
+  
 
   <div class="modal-overlay" id="billModal">
     <div id="billModalContent" style="width:100%;"></div>
@@ -428,72 +500,135 @@
       renderPacks();
     });
 
+    const RZP_LINK = "https://razorpay.me" + "/@shaikhnm";
+    const VIP_MAX_DISCOUNT = { 7: 9, 30: 19, 90: 40 };
+
+    function setCheckoutQr(amount) {
+      const qr = document.getElementById("upiQrImg");
+      if (qr) qr.src = "https://qrserver.com" + "/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(RZP_LINK);
+      const btn = document.getElementById("rzpPayBtn");
+      if (btn) {
+        btn.href = RZP_LINK;
+        btn.innerText = "💳 Open Razorpay Pay Page (₹" + amount + ")";
+      }
+    }
+
     function openPackCheckout(packId) {
       selectedPack = PACKS.find(function(p) { return p.id === packId; });
+      if (!selectedPack) return;
       if (!isVip && (todaySpent + selectedPack.amount > 1000)) {
         alert("⚠️ Free Account Daily Limit is ₹1,000! Upgrade to VIP ☑️ in Profile for Unlimited buying.");
         switchTab("profile");
         return;
       }
+
       checkoutMode = "pack";
+      document.getElementById("vipCoinToggleBox").style.display = "none";
+
       const cap = isVip ? selectedPack.vipCap : selectedPack.freeCap;
       const affordable = Math.floor(userCoins / CONFIG.COINS_PER_RUPEE);
       calculatedDiscount = Math.min(cap, affordable);
       coinsToDeduct = calculatedDiscount * CONFIG.COINS_PER_RUPEE;
       const finalPrice = selectedPack.amount - calculatedDiscount;
 
-      document.getElementById("modalTitle").innerText = "₹" + selectedPack.amount + " Google Play Code";
-      document.getElementById("mOrigPrice").innerText = "₹" + selectedPack.amount;
-      document.getElementById("mDiscount").innerText = "-₹" + calculatedDiscount + " (" + coinsToDeduct + " Coins)";
-      document.getElementById("mCashback").innerText = "+" + selectedPack.cashback + " Coins";
-      document.getElementById("mFinalPrice").innerText = "₹" + finalPrice;
+      document.getElementById("modalTitle").innerText = "Pay ₹" + finalPrice + " for ₹" + selectedPack.amount + " Code";
+      document.getElementById("modalSub").innerText = coinsToDeduct > 0
+        ? ("🎉 " + coinsToDeduct + " Coins applied (-₹" + calculatedDiscount + " OFF)!")
+        : ("Pay exact ₹" + finalPrice + " via Razorpay & enter Payer Name");
 
-      const upiUrl = "upi://pay?pa=" + CONFIG.UPI_ID + "&pn=" + encodeURIComponent(CONFIG.APP_TITLE) + "&am=" + finalPrice + "&cu=INR";
-      document.getElementById("upiQrImg").src = H + "https://qrserver.com" + encodeURIComponent(upiUrl);
-      document.getElementById("utrInput").value = "";
+      setCheckoutQr(finalPrice);
+      document.getElementById("payerNameInput").value = "";
       document.getElementById("checkoutModal").style.display = "flex";
     }
 
     function openVipCheckout(days, price) {
       checkoutMode = "vip";
       selectedVip = { days: days, price: price };
-      calculatedDiscount = 0;
-      coinsToDeduct = 0;
 
-      document.getElementById("modalTitle").innerText = "👑 " + days + "-Day VIP Membership";
-      document.getElementById("mOrigPrice").innerText = "₹" + price;
-      document.getElementById("mDiscount").innerText = "Auto Blue Tick ☑️";
-      document.getElementById("mCashback").innerText = "Unlimited Buy + 2X Off";
-      document.getElementById("mFinalPrice").innerText = "₹" + price;
+      const toggleBox = document.getElementById("vipCoinToggleBox");
+      const checkEl = document.getElementById("useVipCoinsCheck");
+      const maxCap = VIP_MAX_DISCOUNT[days] || 0;
+      const possibleOff = Math.min(Math.floor(userCoins / CONFIG.COINS_PER_RUPEE), maxCap);
 
-      const upiUrl = "upi://pay?pa=" + CONFIG.UPI_ID + "&pn=" + encodeURIComponent(CONFIG.APP_TITLE) + "&am=" + price + "&cu=INR";
-      document.getElementById("upiQrImg").src = H + "https://qrserver.com" + encodeURIComponent(upiUrl);
-      document.getElementById("utrInput").value = "";
+      if (possibleOff > 0) {
+        toggleBox.style.display = "flex";
+        checkEl.checked = true;
+        document.getElementById("vipCoinToggleLabel").innerText = "🪙 Use " + (possibleOff * CONFIG.COINS_PER_RUPEE) + " Coins (-₹" + possibleOff + " OFF)";
+      } else {
+        toggleBox.style.display = "none";
+        checkEl.checked = false;
+      }
+
+      recalcVipDiscount();
+      document.getElementById("payerNameInput").value = "";
       document.getElementById("checkoutModal").style.display = "flex";
     }
-          function submitOrder() {
-      const utr = document.getElementById("utrInput").value.trim();
-      if (utr.length < 10) {
-        alert("Please enter a valid 12-digit UPI UTR / Reference number!");
+
+    function recalcVipDiscount() {
+      if (checkoutMode !== "vip" || !selectedVip) return;
+      const checkEl = document.getElementById("useVipCoinsCheck");
+      const maxCap = VIP_MAX_DISCOUNT[selectedVip.days] || 0;
+      const possibleOff = Math.min(Math.floor(userCoins / CONFIG.COINS_PER_RUPEE), maxCap);
+
+      if (checkEl && checkEl.checked && possibleOff > 0) {
+        calculatedDiscount = possibleOff;
+        coinsToDeduct = possibleOff * CONFIG.COINS_PER_RUPEE;
+      } else {
+        calculatedDiscount = 0;
+        coinsToDeduct = 0;
+      }
+
+      const finalPrice = selectedVip.price - calculatedDiscount;
+      document.getElementById("modalTitle").innerText = "Buy " + selectedVip.days + "-Day VIP (₹" + finalPrice + ")";
+      document.getElementById("modalSub").innerText = coinsToDeduct > 0
+        ? ("🎉 " + coinsToDeduct + " Coins applied (-₹" + calculatedDiscount + " OFF)!")
+        : ("Pay ₹" + finalPrice + " via Razorpay & enter Payer Name");
+      setCheckoutQr(finalPrice);
+    }
+
+    function submitOrder() {
+      const payerName = document.getElementById("payerNameInput").value.trim();
+      if (payerName.length < 2) {
+        alert("⚠️ Please enter the Payer Name (jiske phone se pay kiya hai)!");
         return;
       }
 
-      if (checkoutMode === "vip") {
-        const expiry = Date.now() + (selectedVip.days * 24 * 60 * 60 * 1000);
-        db.ref("users/" + USER_ID).update({ isVip: true, vipExpiry: expiry, vipUtr: utr });
-        const vipMsg = "👑 NEW VIP UPGRADE!\n👤 User: " + USER_NAME + " (" + USER_ID + ")\n💎 Plan: " + selectedVip.days + " Days (₹" + selectedVip.price + ")\n🔢 UTR: " + utr;
-        fetch(H + "api.telegram.org/bot" + CONFIG.BOT_TOKEN + "/sendMessage?chat_id=" + CONFIG.ADMIN_CHAT_ID + "&text=" + encodeURIComponent(vipMsg));
-        closeModal("checkoutModal");
-        alert("🎉 VIP Activated! Blue Tick ☑️ & Unlimited Buy unlocked instantly!");
-        return;
-      }
-
-      const finalPrice = selectedPack.amount - calculatedDiscount;
+      const cleanName = USER_NAME.split(" (@")[0];
       const orderId = "PLM" + Math.floor(100000 + Math.random() * 900000);
 
       if (coinsToDeduct > 0) {
         db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return Math.max(0, (c || 0) - coinsToDeduct); });
       }
+
+      if (checkoutMode === "vip") {
+        const paidVip = selectedVip.price - calculatedDiscount;
+        const vipOrder = {
+          orderId: orderId,
+          userId: USER_ID,
+          userName: cleanName,
+          isVipOrder: true,
+          vipDays: selectedVip.days,
+          packAmount: selectedVip.days + " Days VIP",
+          discountApplied: calculatedDiscount,
+          coinsUsed: coinsToDeduct,
+          paidAmount: paidVip,
+          payerName: payerName,
+          utr: "PAYER: " + payerName.toUpperCase(),
+          status: "pending",
+          redeemCode: "",
+          createdAt: Date.now()
+        };
+        db.ref("orders/" + orderId).set(vipOrder);
+        allUserOrders[orderId] = vipOrder;
+        const vipMsg = "👑 NEW VIP ORDER!\n🆔 #" + orderId + "\n👤 User: " + cleanName + " (" + USER_ID + ")\n💳 Payer: " + payerName + "\n💎 Plan: " + selectedVip.days + " Days (Paid ₹" + paidVip + ")";
+        fetch("https://api.telegram" + ".org/bot" + CONFIG.BOT_TOKEN + "/sendMessage?chat_id=" + CONFIG.ADMIN_CHAT_ID + "&text=" + encodeURIComponent(vipMsg));
+        closeModal("checkoutModal");
+        switchTab("orders");
+        openThermalBill(orderId);
+        return;
+      }
+
+      const finalPrice = selectedPack.amount - calculatedDiscount;
       db.ref("users/" + USER_ID).update({
         dailySpentDate: todayKey,
         dailySpent: todaySpent + selectedPack.amount
@@ -502,14 +637,15 @@
       const orderObj = {
         orderId: orderId,
         userId: USER_ID,
-        userName: USER_NAME,
+        userName: cleanName,
         isVipOrder: isVip,
         packAmount: selectedPack.amount,
         discountApplied: calculatedDiscount,
         coinsUsed: coinsToDeduct,
         paidAmount: finalPrice,
         cashbackCoins: selectedPack.cashback,
-        utr: utr,
+        payerName: payerName,
+        utr: "PAYER: " + payerName.toUpperCase(),
         status: "pending",
         redeemCode: "",
         createdAt: Date.now()
@@ -518,9 +654,10 @@
       db.ref("orders/" + orderId).set(orderObj);
       allUserOrders[orderId] = orderObj;
 
-      const prefix = isVip ? "👑 VIP PRIORITY ORDER" : "🚨 NEW ORDER";
-      const alertMsg = prefix + " #" + orderId + "!\n👤 User: " + USER_NAME + "\n💰 Pack: ₹" + selectedPack.amount + " (Paid: ₹" + finalPrice + ")\n🔢 UTR: " + utr;
-      fetch(H + "api.telegram.org/bot" + CONFIG.BOT_TOKEN + "/sendMessage?chat_id=" + CONFIG.ADMIN_CHAT_ID + "&text=" + encodeURIComponent(alertMsg));
+      const prefix = isVip ? "⚡ VIP PRIORITY ORDER" : "🛒 NEW ORDER";
+      const alertMsg = prefix + "\n🆔 #" + orderId + "\n👤 User: " + cleanName + " (" + USER_ID + ")\n💳 Payer: " + payerName + "\n🎁 Pack: ₹" + selectedPack.amount + " (Paid ₹" + finalPrice + ")";
+      fetch("https://api.telegram" + ".org/bot" + CONFIG.BOT_TOKEN + "/sendMessage?chat_id=" + CONFIG.ADMIN_CHAT_ID + "&text=" + encodeURIComponent(alertMsg));
+      
 
       closeModal("checkoutModal");
       switchTab("orders");
@@ -586,7 +723,7 @@
               '</div>' +
               '<div style="background:#f8fafc; border-radius:10px; padding:10px; font-size:12px; text-align:left; line-height:1.7;">' +
                 '<div style="display:flex; justify-content:space-between;"><span>Date & Time:</span> <b>' + dateStr + ', ' + timeStr + '</b></div>' +
-                '<div style="display:flex; justify-content:space-between;"><span>UPI UTR Ref:</span> <b>' + ord.utr + '</b></div>' +
+                '<div style="display:flex; justify-content:space-between;"><span>Payer Name:</span> <b>' + (ord.payerName || ord.utr) + '</b></div>' +
                 '<div style="display:flex; justify-content:space-between; color:#059669;"><span>Bonus Reward:</span> <b>+' + ord.cashbackCoins + ' Coins</b></div>' +
               '</div>' +
             '</div>' +
@@ -626,22 +763,36 @@
       document.getElementById("billModal").style.display = "flex";
     }
 
-    db.ref("users").orderByChild("coins").limitToLast(10).on("value", function(snap) {
+        db.ref("users").limitToLast(100).on("value", function(snap) {
       const box = document.getElementById("leaderboardList");
       const arr = new Array();
-      snap.forEach(function(c) { arr.push(c.val()); });
-      arr.reverse();
+      snap.forEach(function(c) {
+        const u = c.val();
+        u.uid = c.key;
+        if (c.key === "guest_test_user" || (u.name && u.name.indexOf("AdsGram") !== -1)) return;
+        u.cleanName = (u.name || "Player").split(" (@")[0];
+        arr.push(u);
+      });
+      arr.sort(function(a, b) { return (b.coins || 0) - (a.coins || 0); });
+
+      const myIndex = arr.findIndex(function(u) { return u.uid === USER_ID; });
+      const myStage = myIndex !== -1 ? ("#" + (myIndex + 1)) : "#--";
+      if (document.getElementById("myRankLeft")) document.getElementById("myRankLeft").innerText = "Stage " + myStage + " • " + USER_NAME.split(" (@")[0];
+      if (document.getElementById("myRankRight")) document.getElementById("myRankRight").innerText = "🪙 " + userCoins;
+
+      const top10 = arr.slice(0, 10);
       box.innerHTML = "";
-      arr.forEach(function(u, idx) {
+      top10.forEach(function(u, idx) {
         const badge = idx === 0 ? "🥇" : (idx === 1 ? "🥈" : (idx === 2 ? "🥉" : "#" + (idx + 1)));
         const tick = (u.isVip && (!u.vipExpiry || u.vipExpiry > Date.now())) ? " ☑️" : "";
         box.innerHTML +=
           '<div class="lb-row">' +
-            '<span>' + badge + ' ' + (u.name || "Player") + tick + '</span>' +
+            '<span>' + badge + ' ' + u.cleanName + tick + '</span>' +
             '<span style="color:#e11d48;">🪙 ' + (u.coins || 0) + '</span>' +
           '</div>';
       });
     });
+    
 
     const AdReward = window.Adsgram ? window.Adsgram.init({ blockId: "66649" }) : null;
     const AdInterstitial = window.Adsgram ? window.Adsgram.init({ blockId: "int-66650" }) : null;
@@ -753,7 +904,7 @@
     }
 
     function shareAndEarn() {
-      const refLink = H + "t.me/" + CONFIG.BOT_USERNAME + "?startapp=" + USER_ID;
+      const refLink = "https://t" + ".me/" + CONFIG.BOT_USERNAME + "?startapp=" + USER_ID;
       copyText(refLink);
       alert("🔗 Invite Link Copied!\nShare with friends: You get +25 Coins when they open PlayMint Store!");
     }
@@ -778,6 +929,206 @@
       navigator.clipboard.writeText(txt);
       alert("Copied: " + txt);
     }
+        // OFFERWALL GAMES + AUTO REDIRECT + AUTO CLAIM
+    let activePartnerKey = "";
+    let userGameProgress = {};
+    let claimedRewards = {};
+
+    db.ref("gameProgress/" + USER_ID).on("value", function(snap) {
+      userGameProgress = snap.val() || {};
+      refreshOfferListBadges();
+      if (activePartnerKey) updatePartnerModalUI(activePartnerKey);
+    });
+
+    db.ref("users/" + USER_ID + "/claimedGames").on("value", function(snap) {
+      claimedRewards = snap.val() || {};
+      refreshOfferListBadges();
+      if (activePartnerKey) updatePartnerModalUI(activePartnerKey);
+    });
+
+    const OFFER_DETAILS = {
+      block: {
+        title: "Block Paisa",
+        heroTitle: "BLOCK PAISA",
+        emoji: "🧱",
+        iconBg: "linear-gradient(135deg,#f59e0b,#ea580c)",
+        heroBg: "linear-gradient(135deg,#d97706,#ea580c)",
+        rewardBadge: "200 Total Rewards",
+        timeBadge: "30 Days to Complete",
+        instructions:
+          "1. Score 1,000 Points in Block Paisa.<br>" +
+          "2. This is a 100% genuine earning app built by our official team.<br>" +
+          "3. Progress syncs automatically via Telegram ID — tap Claim once unlocked.",
+        link: "https://t" + ".me/BlockPaisaGame_bot?start=8219259239"
+      },
+      tap: {
+        title: "Tap To Paisa",
+        heroTitle: "TAP TO PAISA",
+        emoji: "🪙",
+        iconBg: "linear-gradient(135deg,#10b981,#059669)",
+        heroBg: "linear-gradient(135deg,#059669,#047857)",
+        rewardBadge: "300 Total Rewards",
+        timeBadge: "7 Days to Complete",
+        instructions:
+          "1. Play Tap To Paisa regularly for 7 consecutive days.<br>" +
+          "2. This is a 100% genuine earning app built by our official team.<br>" +
+          "3. Once your 7-day streak is complete, return here to claim +300 Coins.",
+        link: "https://t" + ".me/TapToPaisa_Official_bot?start=8219259239"
+      },
+      color: {
+        title: "Color Sort Puzzle",
+        heroTitle: "COLOR SORT PUZZLE",
+        emoji: "🧪",
+        iconBg: "linear-gradient(135deg,#ec4899,#8b5cf6)",
+        heroBg: "linear-gradient(135deg,#7c3aed,#4f46e5)",
+        rewardBadge: "600 Total Rewards",
+        timeBadge: "45 Days to Complete",
+        instructions:
+          "1. Complete Level 10 to unlock +200 Coins.<br>" +
+          "2. Complete Level 20 to unlock +400 Coins.<br>" +
+          "3. Complete Level 30 to unlock +600 Coins (100% genuine team app).",
+        link: "https://t" + ".me/ColorPaisaBot?start=ref_8219259239"
+      }
+    };
+
+    function refreshOfferListBadges() {
+      const pts = userGameProgress.blockScore || 0;
+      const days = userGameProgress.tapStreak || 0;
+      const lvl = userGameProgress.colorLevel || 0;
+
+      const tBlock = document.getElementById("statusTag_block");
+      if (tBlock) {
+        if (claimedRewards.block_1000) tBlock.innerHTML = "<span style='color:#16a34a;'>✅ Claimed (+200 Coins)</span>";
+        else if (pts >= 1000) tBlock.innerHTML = "<span style='color:#16a34a;'>⚡ Ready to Claim (+200)!</span>";
+        else tBlock.innerText = "📊 Progress: " + pts + " / 1,000 Pts";
+      }
+
+      const tTap = document.getElementById("statusTag_tap");
+      if (tTap) {
+        if (claimedRewards.tap_7days) tTap.innerHTML = "<span style='color:#16a34a;'>✅ Claimed (+300 Coins)</span>";
+        else if (days >= 7) tTap.innerHTML = "<span style='color:#16a34a;'>⚡ Ready to Claim (+300)!</span>";
+        else tTap.innerText = "📅 Streak: " + days + " / 7 Days";
+      }
+
+      const tColor = document.getElementById("statusTag_color");
+      if (tColor) {
+        const ready = (lvl >= 10 && !claimedRewards.color_10) || (lvl >= 20 && !claimedRewards.color_20) || (lvl >= 30 && !claimedRewards.color_30);
+        if (claimedRewards.color_30) tColor.innerHTML = "<span style='color:#16a34a;'>🏆 All Levels Claimed!</span>";
+        else if (ready) tColor.innerHTML = "<span style='color:#16a34a;'>⚡ Milestone Ready to Claim!</span>";
+        else tColor.innerText = "🧪 Current Level: " + lvl + " / 30";
+      }
+    }
+
+    function openOfferModal(key) {
+      activePartnerKey = key;
+      const d = OFFER_DETAILS[key];
+      document.getElementById("ofTitle").innerText = d.title;
+      document.getElementById("ofHeroBigTitle").innerText = d.heroTitle;
+      document.getElementById("ofIconBox").innerText = d.emoji;
+      document.getElementById("ofIconBox").style.background = d.iconBg;
+      document.getElementById("ofHeroEmoji").innerText = d.emoji;
+      document.getElementById("ofHeroBanner").style.background = d.heroBg;
+      document.getElementById("ofRewardBadge").innerText = d.rewardBadge;
+      document.getElementById("ofTimeBadge").innerText = d.timeBadge;
+      document.getElementById("ofInstructionsList").innerHTML = d.instructions;
+      updatePartnerModalUI(key);
+      document.getElementById("partnerGameModal").style.display = "flex";
+    }
+
+    function updatePartnerModalUI(key) {
+      const progBox = document.getElementById("pgLiveProgressBox");
+      const btn = document.getElementById("pgMainActionBtn");
+
+      if (key === "block") {
+        const pts = userGameProgress.blockScore || 0;
+        if (claimedRewards.block_1000) {
+          progBox.innerText = "✅ Reward Already Claimed (+200 Coins) • Score: " + pts;
+          btn.style.background = "#94a3b8"; btn.innerText = "Claimed ✓";
+        } else if (pts >= 1000) {
+          progBox.innerText = "🎉 Milestone Reached! Score: " + pts + " / 1,000";
+          btn.style.background = "linear-gradient(135deg,#16a34a,#15803d)"; btn.innerText = "⚡ Claim 200 Coins";
+        } else {
+          progBox.innerText = "📊 Live Progress: " + pts + " / 1,000 Points";
+          btn.style.background = "linear-gradient(135deg,#7c3aed,#6d28d9)"; btn.innerText = "Earn 200 Coins";
+        }
+      } else if (key === "tap") {
+        const days = userGameProgress.tapStreak || 0;
+        if (claimedRewards.tap_7days) {
+          progBox.innerText = "✅ Reward Already Claimed (+300 Coins) • Streak: " + days + " Days";
+          btn.style.background = "#94a3b8"; btn.innerText = "Claimed ✓";
+        } else if (days >= 7) {
+          progBox.innerText = "🎉 7-Day Streak Complete! (" + days + " / 7 Days)";
+          btn.style.background = "linear-gradient(135deg,#16a34a,#15803d)"; btn.innerText = "⚡ Claim 300 Coins";
+        } else {
+          progBox.innerText = "📅 Live Streak: " + days + " / 7 Days Regular";
+          btn.style.background = "linear-gradient(135deg,#7c3aed,#6d28d9)"; btn.innerText = "Earn 300 Coins";
+        }
+      } else if (key === "color") {
+        const lvl = userGameProgress.colorLevel || 0;
+        let next = null;
+        if (lvl >= 10 && !claimedRewards.color_10) next = { coins: 200, label: "Level 10" };
+        else if (lvl >= 20 && !claimedRewards.color_20) next = { coins: 400, label: "Level 20" };
+        else if (lvl >= 30 && !claimedRewards.color_30) next = { coins: 600, label: "Level 30" };
+
+        if (next) {
+          progBox.innerText = "🎉 " + next.label + " Unlocked! (Current Level: " + lvl + ")";
+          btn.style.background = "linear-gradient(135deg,#16a34a,#15803d)"; btn.innerText = "⚡ Claim " + next.coins + " Coins";
+        } else if (claimedRewards.color_30) {
+          progBox.innerText = "🏆 All 3 Milestones Claimed! (Level " + lvl + ")";
+          btn.style.background = "#94a3b8"; btn.innerText = "All Claimed ✓";
+        } else {
+          progBox.innerText = "🧪 Live Level: " + lvl + " (Milestones: Lvl 10, 20, 30)";
+          btn.style.background = "linear-gradient(135deg,#7c3aed,#6d28d9)"; btn.innerText = "Earn 600 Coins";
+        }
+      }
+    }
+
+    function launchTelegramGame(url) {
+      if (window.Telegram && window.Telegram.WebApp && url.indexOf("https://t" + ".me/") === 0) {
+        window.Telegram.WebApp.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
+
+    function handleOfferMainClick() {
+      const d = OFFER_DETAILS[activePartnerKey];
+      if (!d) return;
+
+      if (activePartnerKey === "block") {
+        const pts = userGameProgress.blockScore || 0;
+        if (!claimedRewards.block_1000 && pts >= 1000) {
+          db.ref("users/" + USER_ID + "/claimedGames/block_1000").set(true);
+          db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 200; });
+          alert("🎉 Verified! +200 Coins aapke wallet mein add ho gaye!");
+          return;
+        }
+      } else if (activePartnerKey === "tap") {
+        const days = userGameProgress.tapStreak || 0;
+        if (!claimedRewards.tap_7days && days >= 7) {
+          db.ref("users/" + USER_ID + "/claimedGames/tap_7days").set(true);
+          db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 300; });
+          alert("🎉 Verified! +300 Coins aapke wallet mein add ho gaye!");
+          return;
+        }
+      } else if (activePartnerKey === "color") {
+        const lvl = userGameProgress.colorLevel || 0;
+        let milestone = null;
+        if (lvl >= 10 && !claimedRewards.color_10) milestone = { id: "color_10", coins: 200, name: "Level 10" };
+        else if (lvl >= 20 && !claimedRewards.color_20) milestone = { id: "color_20", coins: 400, name: "Level 20" };
+        else if (lvl >= 30 && !claimedRewards.color_30) milestone = { id: "color_30", coins: 600, name: "Level 30" };
+
+        if (milestone) {
+          db.ref("users/" + USER_ID + "/claimedGames/" + milestone.id).set(true);
+          db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + milestone.coins; });
+          alert("🎉 " + milestone.name + " Verified! +" + milestone.coins + " Coins add ho gaye!");
+          return;
+        }
+      }
+
+      launchTelegramGame(d.link);
+                 }
+    
   </script>
 </body>
 </html>
