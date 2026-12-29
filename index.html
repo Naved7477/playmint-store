@@ -4,43 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PlayMint Store • Instant Redeem Codes</title>
-    <script>
+  <script>
     (function() {
       var l = document.createElement("link");
       l.rel = "stylesheet";
       l.href = "https://fonts.googleapis" + ".com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Caveat:wght@700&display=swap";
       document.head.appendChild(l);
 
-      var scripts = [
+      var scripts = new Array(
         "https://telegram" + ".org/js/telegram-web-app.js",
         "https://sad.adsgram" + ".ai/js/sad.min.js",
         "https://www.gstatic" + ".com/firebasejs/8.10.1/firebase-app.js",
         "https://www.gstatic" + ".com/firebasejs/8.10.1/firebase-database.js"
-      ];
-      scripts.forEach(function(u) {
-        document.write('<scr' + 'ipt src="' + u + '"><\/scr' + 'ipt>');
-      });
+      );
+      for (var i = 0; i < scripts.length; i++) {
+        document.write('<scr' + 'ipt src="' + scripts[i] + '"><\/scr' + 'ipt>');
+      }
     })();
-    </script>
-  
+  </script>
   <style>
     * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; background: #f8fafc; color: #0f172a; padding-bottom: 135px; }
     .hidden { display: none !important; }
 
-    /* HEADER */
     .topbar { background: #ffffff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 50; }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; color: #0f172a; }
-    .brand-icon { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; color: #0f172a; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #f43f5e, #e11d48); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(225,29,72,0.28); }
     .coin-pill { background: #fefce8; border: 1px solid #fde047; color: #854d0e; padding: 6px 12px; border-radius: 99px; font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 5px; }
 
     .container { padding: 14px; max-width: 480px; margin: 0 auto; }
 
-    /* HERO & LIMIT */
     .hero-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
     .limit-bar { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 14px; flex-wrap: wrap; gap: 6px; }
 
-    /* PACKS GRID */
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pack-card { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px 12px; text-align: center; position: relative; transition: 0.15s; }
     .pack-card:active { transform: scale(0.98); }
@@ -49,15 +45,12 @@
     .pack-sub { font-size: 11px; color: #16a34a; font-weight: 700; margin-bottom: 10px; }
     .btn-buy { width: 100%; background: #e11d48; color: #fff; border: none; padding: 10px; border-radius: 11px; font-weight: 800; font-size: 13px; cursor: pointer; }
 
-    /* TASK & OFFER CARDS */
     .task-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
     .task-btn { background: #e11d48; color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; flex-shrink: 0; }
 
-    /* LEADERBOARD */
     .prize-banner { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 12px; }
     .lb-row { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 700; font-size: 13px; }
 
-    /* PROFILE & VIP */
     .prof-hero { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; border-radius: 20px; padding: 18px 16px; text-align: center; margin-bottom: 14px; }
     .avatar-circle { width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #e11d48; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
     .vip-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
@@ -66,13 +59,11 @@
     .comp-table th, .comp-table td { padding: 10px; text-align: center; border-bottom: 1px solid #f1f5f9; }
     .comp-table th:first-child, .comp-table td:first-child { text-align: left; font-weight: 700; }
 
-    /* ORDERS LIST */
     .single-order-row { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; }
     .mini-badge { padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 800; }
     .badge-paid { background: #dcfce7; color: #16a34a; }
     .badge-pending { background: #fef3c7; color: #d97706; }
 
-    /* MODALS */
     .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; justify-content: center; align-items: center; z-index: 200; padding: 16px; }
     .modal-box { background: #ffffff; width: 100%; max-width: 400px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
     .modal-head { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 15px; }
@@ -80,7 +71,6 @@
     .input-field { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px; font-size: 13px; font-weight: 700; margin: 6px 0 12px; outline: none; }
     .btn-primary { width: 100%; background: #e11d48; color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; }
 
-    /* THERMAL BILL */
     .dmart-bill-wrap { background: #fff; border: 1px dashed #94a3b8; border-radius: 12px; padding: 14px; font-size: 12px; }
     .dmart-store { font-weight: 900; font-size: 17px; text-align: center; letter-spacing: 0.5px; }
     .dmart-sub { font-size: 10px; color: #64748b; text-align: center; }
@@ -94,7 +84,6 @@
     .dmart-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px dashed #cbd5e1; padding-top: 8px; margin-top: 8px; }
     .dmart-sign-text { font-family: 'Caveat', cursive; font-size: 20px; color: #0f172a; }
 
-    /* BOTTOM NAV & STICKY AD */
     .bottom-nav { position: fixed; bottom: 54px; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 0; z-index: 90; }
     .nav-item { text-align: center; font-size: 11px; font-weight: 700; color: #64748b; cursor: pointer; }
     .nav-item.active { color: #e11d48; font-weight: 800; }
@@ -106,10 +95,16 @@
 </head>
 <body>
 
-  <!-- TOPBAR -->
+  <!-- TOPBAR WITH SLEEK WHITE BAG + LIGHTNING LOGO -->
   <div class="topbar">
     <div class="brand">
-      <div class="brand-icon">🛍️</div>
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M8 7V6C8 3.79086 9.79086 2 12 2C14.2091 2 16 3.79086 16 6V7" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M4.5 7.5H19.5L20.5 20.5C20.58 21.33 19.93 22 19.1 22H4.9C4.07 22 3.42 21.33 3.5 20.5L4.5 7.5Z" fill="#FFFFFF"/>
+          <path d="M13 10.5L9.5 15H12.2L11 19.5L14.8 14.5H12L13 10.5Z" fill="#E11D48"/>
+        </svg>
+      </div>
       <span>PLAYMINT STORE</span>
     </div>
     <div class="coin-pill">🪙 <span id="topCoinBalance">0</span></div>
@@ -122,13 +117,12 @@
         <div style="font-size:15px; font-weight:800;">GOOGLE PLAY REDEEM STORE</div>
         <div style="font-size:12px; color:#64748b; margin-top:2px;">Coins Discount + Instant Receipt</div>
         <div style="font-size:11px; color:#16a34a; font-weight:700; margin-top:4px;">100% GENUINE • 20 Sec Delivery</div>
-      </div>
-      <svg width="42" height="42" viewBox="0 0 24 24"><path fill="#4285F4" d="M3 20.5v-17c0-.8.9-1.3 1.6-.8l14.8 8.5c.7.4.7 1.4 0 1.8L4.6 21.3c-.7.5-1.6 0-1.6-.8z"/><path fill="#34A853" d="M14.2 12L4.6 2.7c-.2-.2-.5-.2-.8-.1L14.2 12z"/><path fill="#FBBC05" d="M19.4 11.2L14.2 12l5.2.8c.7-.4.7-1.2 0-1.6z"/><path fill="#EA4335" d="M4.6 21.3l9.6-9.3-10.4 9.4c.3.1.6.1.8-.1z"/></svg>
+              </div>
+      <svg width="44" height="44" viewBox="0 0 24 24" style="flex-shrink:0;"><path fill="#4285F4" d="M3 20.5v-17c0-.8.9-1.3 1.6-.8l14.8 8.5c.7.4.7 1.4 0 1.8L4.6 21.3c-.7.5-1.6 0-1.6-.8z"/><path fill="#34A853" d="M14.2 12L4.6 2.7c-.2-.2-.5-.2-.8-.1L14.2 12z"/><path fill="#FBBC05" d="M19.4 11.2L14.2 12l5.2.8c.7-.4.7-1.2 0-1.6z"/><path fill="#EA4335" d="M4.6 21.3l9.6-9.3-10.4 9.4c.3.1.6.1.8-.1z"/></svg>
     </div>
 
     <div style="margin-bottom:12px;">
-          <div style="margin-bottom:12px;">
-      <adsgram-task data-block-id="task-66882" data-debug="false" class="adsgram-banner-slot"></adsgram-task>
+      <adsgram-task data-block-id="task-66882" data-debug="false"></adsgram-task>
     </div>
 
     <div class="limit-bar">
@@ -229,7 +223,6 @@
       <button class="task-btn" style="background:#3b82f6;" onclick="openCardGame()">Flip</button>
     </div>
   </div>
-  
 
   <!-- TAB 3: LEADERBOARD -->
   <div class="container hidden" id="tabLeaderboard">
@@ -291,7 +284,7 @@
       <h3 style="margin:0; font-size:16px;">🧾 My Orders</h3>
       <span onclick="switchTab('home')" style="font-size:12px; font-weight:800; color:#e11d48; cursor:pointer;">‹ Back</span>
     </div>
-    <div id="ordersList"><p style="text-align:center; color:#94a3b8; padding:40px 0;">No orders yet.</p></div>
+        <div id="ordersList"><p style="text-align:center; color:#94a3b8; padding:40px 0;">No orders yet.</p></div>
   </div>
 
   <!-- MODALS -->
@@ -299,7 +292,7 @@
     <div class="modal-box">
       <div class="modal-head"><span id="modalTitle">UPI Payment</span><span style="cursor:pointer;" onclick="closeModal('checkoutModal')">✕</span></div>
       <div class="modal-body">
-              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px; margin-bottom:10px; text-align:center;">
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px; margin-bottom:10px; text-align:center;">
           <div style="font-size:12px; font-weight:800; color:#334155; margin-bottom:6px;" id="modalSub">Pay exact amount via Razorpay</div>
           <img id="upiQrImg" src="" alt="Razorpay QR" style="width:165px; height:165px; border-radius:8px; border:1px solid #cbd5e1; display:block; margin:0 auto 8px;" />
           <a id="rzpPayBtn" href="#" target="_blank" style="display:block; background:#2563eb; color:#ffffff; text-decoration:none; padding:10px; border-radius:10px; font-weight:800; font-size:13px;">💳 Open Razorpay Pay Page</a>
@@ -317,7 +310,6 @@
     </div>
   </div>
 
-  <!-- BILL MODAL -->
   <div class="modal-overlay" id="billModal">
     <div class="modal-box">
       <div class="modal-head"><span>🧾 Order Receipt</span><span style="cursor:pointer;" onclick="closeModal('billModal')">✕</span></div>
@@ -325,7 +317,6 @@
     </div>
   </div>
 
-  <!-- OFFERWALL GAME DETAIL MODAL -->
   <div class="modal-overlay" id="partnerGameModal" style="align-items:flex-end; padding:0;">
     <div class="modal-box" style="width:100%; max-width:480px; border-radius:24px 24px 0 0; max-height:90vh; overflow-y:auto;">
       <div class="modal-head">
@@ -356,7 +347,6 @@
     </div>
   </div>
 
-  <!-- MINI GAME MODALS -->
   <div class="modal-overlay" id="spinGameModal">
     <div class="modal-box" style="text-align:center;">
       <div class="modal-head"><span>🎡 Lucky Spin Wheel</span><span style="cursor:pointer;" onclick="closeModal('spinGameModal')">✕</span></div>
@@ -435,7 +425,7 @@
       }
     } catch (e) {}
 
-    const PACKS = [
+    const PACKS = new Array(
       { id: "p10", amount: 10, freeCap: 2, vipCap: 4, cashback: 15, tag: "STARTER" },
       { id: "p30", amount: 30, freeCap: 5, vipCap: 10, cashback: 40, tag: "POPULAR" },
       { id: "p50", amount: 50, freeCap: 10, vipCap: 20, cashback: 75, tag: "BEST VALUE" },
@@ -444,7 +434,7 @@
       { id: "p300", amount: 300, freeCap: 60, vipCap: 120, cashback: 500, tag: "" },
       { id: "p500", amount: 500, freeCap: 100, vipCap: 200, cashback: 850, tag: "PRO" },
       { id: "p799", amount: 799, freeCap: 150, vipCap: 300, cashback: 1500, tag: "MEGA" }
-    ];
+    );
 
     let userCoins = 0;
     let isVip = false;
@@ -455,7 +445,7 @@
     let selectedPack = null;
     let selectedVip = null;
     let calculatedDiscount = 0;
-    let coinsToDeduct = 0;
+        let coinsToDeduct = 0;
     let allUserOrders = {};
 
     function renderPacks() {
@@ -464,7 +454,7 @@
       grid.innerHTML = "";
       PACKS.forEach(function(p) {
         const cap = isVip ? p.vipCap : p.freeCap;
-            const off = Math.min(cap, Math.floor(userCoins / CONFIG.COINS_PER_RUPEE));
+        const off = Math.min(cap, Math.floor(userCoins / CONFIG.COINS_PER_RUPEE));
         const finalAmt = p.amount - off;
         const badgeHtml = p.tag ? ('<div class="pack-badge">' + p.tag + '</div>') : '';
         grid.innerHTML +=
@@ -523,17 +513,16 @@
 
     const RZP_LINK = "https://razorpay" + ".me/@shaikhnm";
     const VIP_MAX_DISCOUNT = { 7: 9, 30: 19, 90: 40 };
+
     function setCheckoutQr(amount) {
-            const dynamicPayUrl = RZP_LINK + "?amount=" + amount;
       const qr = document.getElementById("upiQrImg");
-      if (qr) qr.src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(dynamicPayUrl);
+      if (qr) qr.src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(RZP_LINK);
       const btn = document.getElementById("rzpPayBtn");
       if (btn) {
-        btn.href = dynamicPayUrl;
+        btn.href = RZP_LINK;
         btn.innerText = "💳 Open Razorpay Pay Page (₹" + amount + ")";
       }
     }
-    
 
     function openPackCheckout(packId) {
       selectedPack = PACKS.find(function(p) { return p.id === packId; });
@@ -684,15 +673,14 @@
       openThermalBill(orderId);
     }
 
-    // LIVE ORDERS SYNC
     db.ref("orders").orderByChild("userId").equalTo(USER_ID).on("value", function(snap) {
       const list = document.getElementById("ordersList");
       allUserOrders = {};
-      if (!snap.exists()) {
+          if (!snap.exists()) {
         document.getElementById("billCount").innerText = "0";
         document.getElementById("homeOrderCount").innerText = "0";
         list.innerHTML = '<p style="text-align:center; color:#94a3b8; padding:40px 0;">No orders yet.</p>';
-                return;
+        return;
       }
 
       const orders = new Array();
@@ -778,7 +766,6 @@
       document.getElementById("billModal").style.display = "flex";
     }
 
-    // PRIVACY-SAFE LEADERBOARD + STAGE FOOTER
     db.ref("users").limitToLast(100).on("value", function(snap) {
       const box = document.getElementById("leaderboardList");
       const arr = new Array();
@@ -799,7 +786,7 @@
       const top10 = arr.slice(0, 10);
       box.innerHTML = "";
       if (top10.length === 0) {
-        box.innerHTML = '<p style="text-align:center; color:#94a3b8; padding:20px;">No players yet!</p>';
+        box.innerHTML = '<p style="text-align:center; color:#94a3b8; padding:20px;">No players yet! Play &amp; earn to claim #1.</p>';
         return;
       }
       top10.forEach(function(u, idx) {
@@ -813,7 +800,6 @@
       });
     });
 
-    // ADSGRAM & MINI GAMES
     function watchRewardAd() {
       if (AdReward) {
         AdReward.show().then(function() {
@@ -871,11 +857,11 @@
             tapTimer = null;
             if (tapCount >= 30) {
               db.ref("users/" + USER_ID + "/coins").transaction(function(c) { return (c || 0) + 15; });
-              alert("🎉 Awesome! You hit " + tapCount + " taps and won +15 Coins!");
+                  alert("🎉 Awesome! You hit " + tapCount + " taps and won +15 Coins!");
             } else {
               alert("⏰ Time up! You got " + tapCount + " taps (need 30). Try again!");
-                 }
-                        if (AdInterstitial) { AdInterstitial.show().catch(function() {}); }
+            }
+            if (AdInterstitial) { AdInterstitial.show().catch(function() {}); }
             closeModal("tapGameModal");
           }
         }, 1000);
@@ -905,11 +891,14 @@
       alert("📋 User ID Copied: " + USER_ID);
     }
 
-        function switchTab(tabName) {
+    function switchTab(tabName) {
       var tabs = new Array("tabHome", "tabEarn", "tabLeaderboard", "tabProfile", "tabOrders");
       for (var i = 0; i < tabs.length; i++) {
         var el = document.getElementById(tabs[i]);
-        if (el) el.classList.add("hidden");
+        if (el) {
+          el.classList.add("hidden");
+          el.style.display = "none";
+        }
       }
       var navs = new Array("navHome", "navEarn", "navLeaderboard", "navProfile");
       for (var j = 0; j < navs.length; j++) {
@@ -917,13 +906,22 @@
         if (nv) nv.classList.remove("active");
       }
 
-      if (tabName === "home") { document.getElementById("tabHome").classList.remove("hidden"); document.getElementById("navHome").classList.add("active"); }
-      if (tabName === "earn") { document.getElementById("tabEarn").classList.remove("hidden"); document.getElementById("navEarn").classList.add("active"); }
-      if (tabName === "leaderboard") { document.getElementById("tabLeaderboard").classList.remove("hidden"); document.getElementById("navLeaderboard").classList.add("active"); }
-      if (tabName === "profile") { document.getElementById("tabProfile").classList.remove("hidden"); document.getElementById("navProfile").classList.add("active"); }
-      if (tabName === "orders") { document.getElementById("tabOrders").classList.remove("hidden"); }
-        }
-    
+      var targetId = "tabHome";
+      var navId = "navHome";
+      if (tabName === "earn") { targetId = "tabEarn"; navId = "navEarn"; }
+      else if (tabName === "leaderboard") { targetId = "tabLeaderboard"; navId = "navLeaderboard"; }
+      else if (tabName === "profile") { targetId = "tabProfile"; navId = "navProfile"; }
+      else if (tabName === "orders") { targetId = "tabOrders"; navId = "navHome"; }
+
+      var activeTab = document.getElementById(targetId);
+      if (activeTab) {
+        activeTab.classList.remove("hidden");
+        activeTab.style.display = "block";
+      }
+      var activeNav = document.getElementById(navId);
+      if (activeNav) activeNav.classList.add("active");
+      window.scrollTo(0, 0);
+    }
 
     function closeModal(id) { document.getElementById(id).style.display = "none"; }
     function copyText(txt) {
@@ -1074,12 +1072,12 @@
 
         if (next) {
           progBox.innerText = "🎉 " + next.label + " Unlocked! (Current Level: " + lvl + ")";
-          btn.style.background = "linear-gradient(135deg,#16a34a,#15803d)"; btn.innerText = "⚡ Claim " + next.coins + " Coins";
+              btn.style.background = "linear-gradient(135deg,#16a34a,#15803d)"; btn.innerText = "⚡ Claim " + next.coins + " Coins";
         } else if (claimedRewards.color_30) {
           progBox.innerText = "🏆 All 3 Milestones Claimed! (Level " + lvl + ")";
           btn.style.background = "#94a3b8"; btn.innerText = "All Claimed ✓";
         } else {
-                    progBox.innerText = "🧪 Live Level: " + lvl + " (Milestones: Lvl 10, 20, 30)";
+          progBox.innerText = "🧪 Live Level: " + lvl + " (Milestones: Lvl 10, 20, 30)";
           btn.style.background = "linear-gradient(135deg,#7c3aed,#6d28d9)"; btn.innerText = "Earn 600 Coins";
         }
       }
