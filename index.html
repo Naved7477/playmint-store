@@ -522,16 +522,17 @@
 
     const RZP_LINK = "https://razorpay" + ".me/@shaikhnm";
     const VIP_MAX_DISCOUNT = { 7: 9, 30: 19, 90: 40 };
-
     function setCheckoutQr(amount) {
+      const dynamicPayUrl = RZP_LINK + "/" + amount;
       const qr = document.getElementById("upiQrImg");
-      if (qr) qr.src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(RZP_LINK);
+      if (qr) qr.src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(dynamicPayUrl);
       const btn = document.getElementById("rzpPayBtn");
       if (btn) {
-        btn.href = RZP_LINK;
+        btn.href = dynamicPayUrl;
         btn.innerText = "💳 Open Razorpay Pay Page (₹" + amount + ")";
       }
     }
+    
 
     function openPackCheckout(packId) {
       selectedPack = PACKS.find(function(p) { return p.id === packId; });
@@ -903,20 +904,25 @@
       alert("📋 User ID Copied: " + USER_ID);
     }
 
-    function switchTab(tabName) {
-      new Array("tabHome", "tabEarn", "tabLeaderboard", "tabProfile", "tabOrders").forEach(function(id) {
-        document.getElementById(id).classList.add("hidden");
-      });
-      new Array("navHome", "navEarn", "navLeaderboard", "navProfile").forEach(function(id) {
-        document.getElementById(id).classList.remove("active");
-      });
+        function switchTab(tabName) {
+      var tabs = new Array("tabHome", "tabEarn", "tabLeaderboard", "tabProfile", "tabOrders");
+      for (var i = 0; i < tabs.length; i++) {
+        var el = document.getElementById(tabs[i]);
+        if (el) el.classList.add("hidden");
+      }
+      var navs = new Array("navHome", "navEarn", "navLeaderboard", "navProfile");
+      for (var j = 0; j < navs.length; j++) {
+        var nv = document.getElementById(navs[j]);
+        if (nv) nv.classList.remove("active");
+      }
 
       if (tabName === "home") { document.getElementById("tabHome").classList.remove("hidden"); document.getElementById("navHome").classList.add("active"); }
       if (tabName === "earn") { document.getElementById("tabEarn").classList.remove("hidden"); document.getElementById("navEarn").classList.add("active"); }
       if (tabName === "leaderboard") { document.getElementById("tabLeaderboard").classList.remove("hidden"); document.getElementById("navLeaderboard").classList.add("active"); }
       if (tabName === "profile") { document.getElementById("tabProfile").classList.remove("hidden"); document.getElementById("navProfile").classList.add("active"); }
       if (tabName === "orders") { document.getElementById("tabOrders").classList.remove("hidden"); }
-    }
+        }
+    
 
     function closeModal(id) { document.getElementById(id).style.display = "none"; }
     function copyText(txt) {
