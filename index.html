@@ -511,19 +511,26 @@
       renderPacks();
     });
 
-     const RZP_LINK = "https://razorpay" + ".me/@shaikhnm";
+         const USE_DIRECT_UPI = true;
+    const MY_UPI_ID = "8849476637@ptyes";
+    const MERCHANT_NAME = "SHAIKH N M";
+    const RZP_LINK = "https://razorpay" + ".me/@shaikhnm";
     const VIP_MAX_DISCOUNT = { 7: 9, 30: 19, 90: 40 };
 
     function setCheckoutQr(amount) {
-      const dynamicPayUrl = RZP_LINK + "?amount=" + (amount * 100);
+      const dynamicPayUrl = USE_DIRECT_UPI
+        ? ("upi://pay?pa=" + encodeURIComponent(MY_UPI_ID) + "&pn=" + encodeURIComponent(MERCHANT_NAME) + "&am=" + amount + "&cu=INR")
+        : RZP_LINK;
       const qr = document.getElementById("upiQrImg");
       if (qr) qr.src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(dynamicPayUrl);
       const btn = document.getElementById("rzpPayBtn");
       if (btn) {
         btn.href = dynamicPayUrl;
-        btn.innerText = "💳 Open Razorpay Pay Page (₹" + amount + ")";
+        btn.innerText = "💳 Pay Exact ₹" + amount + " via UPI App";
       }
     }
+    
+    
     
     
 
@@ -548,7 +555,7 @@
       document.getElementById("modalTitle").innerText = "Pay ₹" + finalPrice + " for ₹" + selectedPack.amount + " Code";
       document.getElementById("modalSub").innerText = coinsToDeduct > 0
         ? ("🎉 " + coinsToDeduct + " Coins applied (-₹" + calculatedDiscount + " OFF)!")
-        : ("Pay exact ₹" + finalPrice + " via Razorpay & enter Payer Name");
+        : ("Pay exact ₹" + finalPrice + "via UPI App & enter Payer Name");
 
       setCheckoutQr(finalPrice);
       document.getElementById("payerNameInput").value = "";
