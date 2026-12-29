@@ -511,18 +511,20 @@
       renderPacks();
     });
 
-    const RZP_LINK = "https://razorpay" + ".me/@shaikhnm";
+        const RZP_LINK = "https://razorpay" + ".me/@shaikhnm";
     const VIP_MAX_DISCOUNT = { 7: 9, 30: 19, 90: 40 };
 
     function setCheckoutQr(amount) {
+      const dynamicPayUrl = RZP_LINK + "?amount=" + (amount * 100);
       const qr = document.getElementById("upiQrImg");
-      if (qr) qr.src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(RZP_LINK);
+      if (qr) qr.src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(dynamicPayUrl);
       const btn = document.getElementById("rzpPayBtn");
       if (btn) {
-        btn.href = RZP_LINK;
+        btn.href = dynamicPayUrl;
         btn.innerText = "💳 Open Razorpay Pay Page (₹" + amount + ")";
       }
     }
+    
 
     function openPackCheckout(packId) {
       selectedPack = PACKS.find(function(p) { return p.id === packId; });
