@@ -226,10 +226,26 @@
 
   <!-- TAB 3: LEADERBOARD -->
   <div class="container hidden" id="tabLeaderboard">
-    <div class="prize-banner">
-      <div style="font-size:11px; font-weight:800; opacity:0.9;">🏆 WEEKLY LEADERBOARD PRIZES</div>
-      <div style="font-size:15px; font-weight:800; margin-top:4px;">🥇 ₹30 Code • 🥈 ₹10 Code • 🥉 200 Coins</div>
-      <div style="font-size:10px; margin-top:4px;">Earn coins via games, ads & orders to climb!</div>
+    <div style="background:linear-gradient(145deg,#1e293b,#0f172a); color:#fff; border-radius:18px; padding:14px; margin-bottom:14px; border:1px solid #334155;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:12px; font-weight:800; color:#fbbf24;">🏆 Weekly Leaderboard Prizes</span>
+        <span style="background:rgba(251,191,36,0.15); color:#fbbf24; font-size:10px; font-weight:800; padding:3px 8px; border-radius:99px;">Resets Sunday</span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; text-align:center;">
+        <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(251,191,36,0.4); border-radius:12px; padding:10px 4px;">
+          <div style="font-size:10px; color:#cbd5e1; font-weight:700;">🥇 1st Place</div>
+          <div style="font-size:16px; font-weight:800; color:#fbbf24; margin-top:3px;">₹30</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(148,163,184,0.4); border-radius:12px; padding:10px 4px;">
+          <div style="font-size:10px; color:#cbd5e1; font-weight:700;">🥈 2nd Place</div>
+          <div style="font-size:16px; font-weight:800; color:#e2e8f0; margin-top:3px;">₹10</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(217,119,6,0.4); border-radius:12px; padding:10px 4px;">
+          <div style="font-size:10px; color:#cbd5e1; font-weight:700;">🥉 3rd Place</div>
+          <div style="font-size:16px; font-weight:800; color:#f59e0b; margin-top:3px;">₹5</div>
+        </div>
+      </div>
+      <div style="text-align:center; font-size:10px; color:#94a3b8; margin-top:8px;">Earn coins via games, ads &amp; orders to climb!</div>
     </div>
 
     <div id="leaderboardList"><p style="text-align:center; color:#94a3b8; padding:20px;">Loading players...</p></div>
@@ -239,44 +255,61 @@
       <span id="myRankRight" style="color:#fbbf24;">🪙 0</span>
     </div>
   </div>
+  
 
-  <!-- TAB 4: PROFILE & VIP -->
+    <!-- TAB 4: PROFILE & VIP (CRUISE MEMBER STYLE) -->
   <div class="container hidden" id="tabProfile">
-    <div class="prof-hero">
-      <div class="avatar-circle" id="profAvatar">P</div>
-      <div style="font-size:17px; font-weight:800;" id="profName">Player</div>
-      <div style="font-size:11px; opacity:0.85; margin-top:2px; cursor:pointer;" onclick="copyUserId()">USER ID: <span id="profUid">...</span> 📋</div>
+    <!-- AVATAR & USER HEADER -->
+    <div style="background:linear-gradient(180deg,#e0f2fe 0%,#ffffff 65%); border:1px solid #e2e8f0; border-radius:22px; padding:18px 16px; text-align:center; margin-bottom:12px;">
+      <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; font-size:28px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto; border:4px solid #38bdf8; box-shadow:0 6px 16px rgba(2,132,199,0.22);" id="profAvatar">P</div>
+      <div style="margin-top:-10px;"><span style="background:#0284c7; color:#fff; font-size:10px; font-weight:800; padding:3px 10px; border-radius:99px; border:2px solid #fff;" id="profStatusPill">FREE MEMBER</span></div>
+      <div style="font-size:19px; font-weight:800; color:#0f172a; margin-top:8px;" id="profName">Player</div>
+      <div style="font-size:11px; color:#64748b; font-weight:700; margin-top:3px; cursor:pointer;" onclick="copyUserId()">USER ID: <span id="profUid">...</span> 📋</div>
+    </div>
 
-      <div id="vipUpgradeBox">
-        <div style="font-size:12px; font-weight:700; margin-top:10px;">👑 Unlock Blue Tick ☑️ + Unlimited Buy + 2X Off</div>
-        <div class="vip-grid">
-          <div class="vip-tier" onclick="openVipCheckout(7, 19)"><div style="font-size:11px;">7 Days</div><div style="font-size:16px; font-weight:800;">₹19</div></div>
-          <div class="vip-tier" onclick="openVipCheckout(30, 49)"><div style="font-size:11px;">30 Days</div><div style="font-size:16px; font-weight:800;">₹49</div></div>
-          <div class="vip-tier" onclick="openVipCheckout(90, 99)"><div style="font-size:11px;">90 Days</div><div style="font-size:16px; font-weight:800;">₹99</div></div>
+    <!-- ROYAL BLUE VIP UPGRADE BANNER CARD -->
+    <div id="vipUpgradeBox" onclick="openVipSheet()" style="background:linear-gradient(135deg,#0f294a,#091a32); color:#ffffff; border-radius:20px; padding:16px; margin-bottom:12px; border:1.5px solid #1e3a8a; box-shadow:0 10px 24px rgba(9,26,50,0.22); cursor:pointer;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; font-weight:800; color:#fbbf24;">👑 PlayMint VIP Member</span>
+        <span style="background:rgba(255,255,255,0.12); color:#e2e8f0; font-size:10px; font-weight:700; padding:4px 10px; border-radius:99px;">See benefits ›</span>
+      </div>
+      <div style="font-size:17px; font-weight:800; margin-top:8px;">Shine with a verified profile</div>
+      <div style="font-size:11px; color:#93c5fd; margin-top:3px;">Get 2X coin discount, Blue Tick ☑️ &amp; unlimited daily buy</div>
+      <button style="width:100%; background:linear-gradient(135deg,#fde047,#eab308); color:#0f172a; border:none; padding:12px; border-radius:99px; font-weight:900; font-size:14px; margin-top:14px; cursor:pointer; box-shadow:0 4px 12px rgba(234,179,8,0.35);">Upgrade 💎</button>
+    </div>
+
+    <!-- GOLD COINS CARD -->
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="width:42px; height:42px; border-radius:50%; background:#fef9c3; border:2px solid #facc15; display:flex; align-items:center; justify-content:center; font-size:20px;">🪙</div>
+        <div>
+          <div style="font-size:20px; font-weight:900; color:#0f172a; line-height:1.1;" id="profCoinBox">0</div>
+          <div style="font-size:10px; font-weight:800; color:#64748b; letter-spacing:0.5px; margin-top:2px;">GOLD COINS</div>
         </div>
       </div>
+      <button onclick="switchTab('earn')" style="background:#facc15; color:#0f172a; border:none; padding:9px 16px; border-radius:99px; font-weight:800; font-size:12px; cursor:pointer;">Get more</button>
     </div>
 
-    <table class="comp-table">
-      <thead><tr><th>Feature</th><th>Free</th><th>VIP ☑️</th></tr></thead>
-      <tbody>
-        <tr><td>Redeem Codes</td><td>✅</td><td>✅</td></tr>
-        <tr><td>Daily Limit</td><td>₹1,000</td><td style="color:#16a34a; font-weight:800;">Unlimited</td></tr>
-        <tr><td>Coins Discount</td><td>Normal</td><td style="color:#e11d48; font-weight:800;">2X Extra</td></tr>
-        <tr><td>Delivery Speed</td><td>20 Sec</td><td>⚡ Instant</td></tr>
-      </tbody>
-    </table>
+    <!-- 2-COLUMN ORDERS & INVITE CARDS -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+      <div onclick="switchTab('orders')" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:14px; cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:20px;">🧾 <b style="font-size:18px;" id="billCount">0</b></span>
+          <span style="color:#94a3b8; font-weight:800;">›</span>
+        </div>
+        <div style="font-size:12px; font-weight:700; color:#475569; margin-top:6px;">My Orders</div>
+      </div>
 
-    <div class="task-card" onclick="switchTab('orders')" style="cursor:pointer;">
-      <div style="font-weight:800; font-size:13px;">🧾 My Orders & Thermal Bills (<span id="billCount">0</span>)</div>
-      <span style="font-weight:800; color:#e11d48;">›</span>
-    </div>
-
-    <div class="task-card" onclick="shareAndEarn()" style="cursor:pointer;">
-      <div style="font-weight:800; font-size:13px;">🤝 Invite Friends (+25 Coins Each)</div>
-      <span style="font-weight:800; color:#16a34a;">Share ›</span>
+      <div onclick="shareAndEarn()" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:14px; cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:20px;">🤝 <b style="font-size:15px; color:#16a34a;">+25 🪙</b></span>
+          <span style="color:#94a3b8; font-weight:800;">›</span>
+        </div>
+        <div style="font-size:12px; font-weight:700; color:#475569; margin-top:6px;">Invite Friends</div>
+      </div>
     </div>
   </div>
+  
 
   <!-- TAB 5: ORDERS -->
   <div class="container hidden" id="tabOrders">
@@ -379,6 +412,55 @@
       </div>
     </div>
   </div>
+    <!-- ROYAL BLUE VIP SELECTION SHEET -->
+  <div class="modal-overlay" id="vipSheetModal" style="padding:0; align-items:flex-end;">
+    <div style="width:100%; max-width:480px; background:linear-gradient(175deg,#0c2d57 0%,#071b36 100%); color:#ffffff; border-radius:26px 26px 0 0; padding:18px 16px 24px; max-height:92vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span style="font-size:20px; cursor:pointer; opacity:0.85;" onclick="closeModal('vipSheetModal')">✕</span>
+        <span style="font-size:15px; font-weight:800;">PlayMint VIP Member</span>
+        <span style="width:20px;"></span>
+      </div>
+
+      <div style="font-size:22px; font-weight:800; line-height:1.25; margin-bottom:16px;">More savings.<br/>Instant delivery 👑</div>
+
+      <!-- 3 SELECTABLE PLAN BOXES -->
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; margin-bottom:16px;">
+        <div id="vipCard_7" onclick="selectVipPlan(7, 19)" style="background:rgba(255,255,255,0.06); border:2px solid rgba(255,255,255,0.18); border-radius:16px; padding:14px 6px; text-align:center; cursor:pointer;">
+          <div style="font-size:22px; font-weight:800;">7</div>
+          <div style="font-size:12px; color:#cbd5e1;">days</div>
+          <div style="font-size:15px; font-weight:800; margin-top:8px;">₹19.00</div>
+          <div style="font-size:10px; color:#93c5fd; margin-top:3px;">Starter</div>
+        </div>
+
+        <div id="vipCard_30" onclick="selectVipPlan(30, 49)" style="background:rgba(56,189,248,0.18); border:2px solid #38bdf8; border-radius:16px; padding:14px 6px; text-align:center; cursor:pointer;">
+          <div style="font-size:22px; font-weight:800;">30</div>
+          <div style="font-size:12px; color:#cbd5e1;">days</div>
+          <div style="font-size:15px; font-weight:800; margin-top:8px;">₹49.00</div>
+          <div style="font-size:10px; color:#38bdf8; font-weight:800; margin-top:3px;">Save 45%</div>
+        </div>
+
+        <div id="vipCard_90" onclick="selectVipPlan(90, 99)" style="background:rgba(255,255,255,0.06); border:2px solid rgba(255,255,255,0.18); border-radius:16px; padding:14px 6px; text-align:center; cursor:pointer; position:relative;">
+          <div style="position:absolute; top:-9px; left:50%; transform:translateX(-50%); background:#38bdf8; color:#071b36; font-size:8px; font-weight:900; padding:2px 7px; border-radius:99px; white-space:nowrap;">BEST VALUE</div>
+          <div style="font-size:22px; font-weight:800;">90</div>
+          <div style="font-size:12px; color:#cbd5e1;">days</div>
+          <div style="font-size:15px; font-weight:800; margin-top:8px;">₹99.00</div>
+          <div style="font-size:10px; color:#fbbf24; font-weight:800; margin-top:3px;">Save 65%</div>
+        </div>
+      </div>
+
+      <!-- PERKS CARD -->
+      <div style="background:rgba(255,255,255,0.06); border-radius:16px; padding:12px 14px; font-size:13px; margin-bottom:16px;">
+        <div style="padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.08);">☑️ &nbsp;<b>Verified Blue Tick</b> on Profile &amp; Ranks</div>
+        <div style="padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.08);">♾️ &nbsp;<b>Unlimited Daily Buying</b> (No ₹1,000 cap)</div>
+        <div style="padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.08);">🪙 &nbsp;<b>2X Extra Coin Discount</b> on every pack</div>
+        <div style="padding:7px 0;">⚡ &nbsp;<b>Instant Delivery</b> under 15 seconds</div>
+      </div>
+
+      <button id="vipSheetContinueBtn" onclick="proceedVipSheet()" style="width:100%; background:#5cc8ff; color:#071b36; border:none; padding:14px; border-radius:99px; font-weight:900; font-size:15px; cursor:pointer;">CONTINUE</button>
+      <div id="vipSheetPriceSub" style="text-align:center; font-size:11px; color:#93c5fd; margin-top:8px;">₹49.00 / 30 days • One-time payment</div>
+    </div>
+  </div>
+  
 
   <!-- BOTTOM NAV & STICKY AD -->
   <div class="bottom-nav">
@@ -495,6 +577,8 @@
       todaySpent = (data.dailySpentDate === todayKey) ? (data.dailySpent || 0) : 0;
 
       document.getElementById("topCoinBalance").innerText = userCoins;
+            if (document.getElementById("profCoinBox")) document.getElementById("profCoinBox").innerText = userCoins;
+      if (document.getElementById("profStatusPill")) document.getElementById("profStatusPill").innerText = isVip ? "VIP MEMBER ☑️" : "FREE MEMBER";
       document.getElementById("profAvatar").innerText = USER_NAME.charAt(0).toUpperCase();
       document.getElementById("profName").innerHTML = USER_NAME + (isVip ? " ☑️" : "");
       document.getElementById("profUid").innerText = USER_ID;
@@ -793,21 +877,81 @@
       document.getElementById("myRankLeft").innerText = "Stage " + myStage + " • " + USER_NAME;
       document.getElementById("myRankRight").innerText = "🪙 " + userCoins;
 
-      const top10 = arr.slice(0, 10);
+            const top10 = arr.slice(0, 10);
       box.innerHTML = "";
       if (top10.length === 0) {
         box.innerHTML = '<p style="text-align:center; color:#94a3b8; padding:20px;">No players yet! Play &amp; earn to claim #1.</p>';
         return;
       }
-      top10.forEach(function(u, idx) {
-        const badge = idx === 0 ? "🥇" : (idx === 1 ? "🥈" : (idx === 2 ? "🥉" : "#" + (idx + 1)));
-        const tick = (u.isVip && (!u.vipExpiry || u.vipExpiry > Date.now())) ? " ☑️" : "";
+
+      const p1 = top10[0];
+      const p2 = top10[1] || null;
+      const p3 = top10[2] || null;
+
+      let podiumHtml = '<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:20px; padding:16px 12px; margin-bottom:12px; box-shadow:0 4px 16px rgba(15,23,42,0.04);">';
+
+      if (p1) {
+        const t1 = (p1.isVip && (!p1.vipExpiry || p1.vipExpiry > Date.now())) ? " ☑️" : "";
+        podiumHtml +=
+          '<div style="text-align:center; margin-bottom:12px;">' +
+            '<div style="font-size:22px; line-height:1;">👑</div>' +
+            '<div style="width:62px; height:62px; border-radius:50%; background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; font-size:24px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:4px auto 0; border:3px solid #f59e0b; position:relative;">' +
+              p1.cleanName.charAt(0).toUpperCase() +
+              '<span style="position:absolute; bottom:-8px; background:#f59e0b; color:#0f172a; font-size:10px; font-weight:900; padding:1px 7px; border-radius:99px; border:2px solid #fff;">1</span>' +
+            '</div>' +
+            '<div style="font-size:14px; font-weight:800; margin-top:10px;">' + p1.cleanName + t1 + '</div>' +
+            '<div style="font-size:12px; font-weight:800; color:#d97706;">🪙 ' + (p1.coins || 0) + ' pts</div>' +
+          '</div>';
+      }
+
+      if (p2 || p3) {
+        podiumHtml += '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; border-top:1px dashed #e2e8f0; padding-top:12px;">';
+        if (p2) {
+          const t2 = (p2.isVip && (!p2.vipExpiry || p2.vipExpiry > Date.now())) ? " ☑️" : "";
+          podiumHtml +=
+            '<div style="text-align:center; background:#f8fafc; border-radius:14px; padding:10px 6px;">' +
+              '<div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#64748b,#475569); color:#fff; font-size:18px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto; border:2px solid #cbd5e1; position:relative;">' +
+                p2.cleanName.charAt(0).toUpperCase() +
+                '<span style="position:absolute; bottom:-7px; background:#64748b; color:#fff; font-size:9px; font-weight:900; padding:1px 6px; border-radius:99px; border:1.5px solid #fff;">2</span>' +
+              '</div>' +
+              '<div style="font-size:13px; font-weight:800; margin-top:8px;">' + p2.cleanName + t2 + '</div>' +
+              '<div style="font-size:11px; font-weight:800; color:#475569;">🪙 ' + (p2.coins || 0) + '</div>' +
+            '</div>';
+        } else {
+          podiumHtml += '<div></div>';
+        }
+
+        if (p3) {
+          const t3 = (p3.isVip && (!p3.vipExpiry || p3.vipExpiry > Date.now())) ? " ☑️" : "";
+          podiumHtml +=
+            '<div style="text-align:center; background:#fffbeb; border-radius:14px; padding:10px 6px;">' +
+              '<div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#d97706,#b45309); color:#fff; font-size:18px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto; border:2px solid #fcd34d; position:relative;">' +
+                p3.cleanName.charAt(0).toUpperCase() +
+                '<span style="position:absolute; bottom:-7px; background:#b45309; color:#fff; font-size:9px; font-weight:900; padding:1px 6px; border-radius:99px; border:1.5px solid #fff;">3</span>' +
+              '</div>' +
+              '<div style="font-size:13px; font-weight:800; margin-top:8px;">' + p3.cleanName + t3 + '</div>' +
+              '<div style="font-size:11px; font-weight:800; color:#b45309;">🪙 ' + (p3.coins || 0) + '</div>' +
+            '</div>';
+        }
+        podiumHtml += '</div>';
+      }
+
+      podiumHtml += '</div>';
+      box.innerHTML += podiumHtml;
+
+      if (top10.length > 3) {
+        box.innerHTML += '<div style="font-size:11px; font-weight:800; color:#64748b; letter-spacing:0.6px; margin:6px 2px 8px;">RANKINGS</div>';
+      }
+
+      for (var k = 3; k < top10.length; k++) {
+        var u = top10[k];
+        var tick = (u.isVip && (!u.vipExpiry || u.vipExpiry > Date.now())) ? " ☑️" : "";
         box.innerHTML +=
           '<div class="lb-row">' +
-            '<span>' + badge + ' ' + u.cleanName + tick + '</span>' +
+            '<span>#' + (k + 1) + ' ' + u.cleanName + tick + '</span>' +
             '<span style="color:#e11d48;">🪙 ' + (u.coins || 0) + '</span>' +
           '</div>';
-      });
+      }
     });
 
     function watchRewardAd() {
@@ -938,6 +1082,32 @@
       navigator.clipboard.writeText(txt);
       alert("Copied: " + txt);
     }
+        let chosenVipDays = 30;
+    let chosenVipPrice = 49;
+
+    function openVipSheet() {
+      selectVipPlan(30, 49);
+      document.getElementById("vipSheetModal").style.display = "flex";
+    }
+
+    function selectVipPlan(days, price) {
+      chosenVipDays = days;
+      chosenVipPrice = price;
+      new Array(7, 30, 90).forEach(function(d) {
+        var el = document.getElementById("vipCard_" + d);
+        if (el) {
+          el.style.borderColor = (d === days) ? "#38bdf8" : "rgba(255,255,255,0.18)";
+          el.style.background = (d === days) ? "rgba(56,189,248,0.18)" : "rgba(255,255,255,0.06)";
+        }
+      });
+      document.getElementById("vipSheetPriceSub").innerText = "₹" + price + ".00 / " + days + " days • One-time payment";
+    }
+
+    function proceedVipSheet() {
+      closeModal("vipSheetModal");
+      openVipCheckout(chosenVipDays, chosenVipPrice);
+    }
+    
 
     // OFFERWALL GAMES + AUTO REDIRECT + AUTO CLAIM
     let activePartnerKey = "";
