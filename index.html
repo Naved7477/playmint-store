@@ -929,32 +929,7 @@
       document.getElementById("myRankLeft").innerText = "Stage " + myStage + " • " + USER_NAME;
       document.getElementById("myRankRight").innerText = "🪙 " + userCoins;
 
-            const top10 = arr.slice(0, 10);
-      box.innerHTML = "";
-      if (top10.length === 0) {
-        box.innerHTML = '<p style="text-align:center; color:#94a3b8; padding:20px;">No players yet! Play &amp; earn to claim #1.</p>';
-        return;
-      }
-
-      const p1 = top10[0];
-      const p2 = top10[1] || null;
-      const p3 = top10[2] || null;
-
-      let podiumHtml = '<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:20px; padding:16px 12px; margin-bottom:12px; box-shadow:0 4px 16px rgba(15,23,42,0.04);">';
-
-      if (p1) {
-        const t1 = (p1.isVip && (!p1.vipExpiry || p1.vipExpiry > Date.now())) ? " ☑️" : "";
-        podiumHtml +=
-          '<div style="text-align:center; margin-bottom:12px;">' +
-            '<div style="font-size:22px; line-height:1;">👑</div>' +
-            '<div style="width:62px; height:62px; border-radius:50%; background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; font-size:24px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:4px auto 0; border:3px solid #f59e0b; position:relative;">' +
-              p1.cleanName.charAt(0).toUpperCase() +
-              '<span style="position:absolute; bottom:-8px; background:#f59e0b; color:#0f172a; font-size:10px; font-weight:900; padding:1px 7px; border-radius:99px; border:2px solid #fff;">1</span>' +
-            '</div>' +
-            '<div style="font-size:14px; font-weight:800; margin-top:10px;">' + p1.cleanName + t1 + '</div>' +
-            '<div style="font-size:12px; font-weight:800; color:#d97706;">🪙 ' + (p1.coins || 0) + ' pts</div>' +
-          '</div>';
-      }
+            
 
       const top10 = arr.slice(0, 10);
       box.innerHTML = "";
